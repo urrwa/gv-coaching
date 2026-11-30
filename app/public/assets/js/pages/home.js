@@ -508,7 +508,7 @@
     /* ---------- Process: pinned step transitions ---------- */
     (function process() {
       const section = document.getElementById("ablauf");
-      if (!section) return;
+      if (!section || section.hasAttribute("data-coaching-loop")) return;
       const scroll = section.querySelector(".process__scroll");
       const stage = section.querySelector(".process__stage");
       const status = section.querySelector(".process__status");
