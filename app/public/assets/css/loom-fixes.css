@@ -1,0 +1,45 @@
+/* Roman's Loom review: centred copy, contained layers and complete portrait framing. */
+.page-home .coach-story.is-scroll-story .coach-story__scene {
+  overflow: hidden;
+  isolation: isolate;
+}
+.page-home .coach-story__tile--main {
+  isolation: isolate;
+  background: var(--site-bg);
+}
+.page-home .coach-story--cinema .coach-story__tile--main > img {
+  object-fit: contain;
+  object-position: center;
+  transform-origin: center;
+}
+.page-home .coach-story--cinema .coach-story__tile--main::after {
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(7,17,31,.08), rgba(7,17,31,.48) 38%, rgba(7,17,31,.48) 62%, rgba(7,17,31,.14));
+}
+.page-home .coach-story--cinema .coach-story__name {
+  z-index: 2;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(10px, 2vw, 24px);
+  text-shadow: 0 2px 18px rgba(7,17,31,.7);
+}
+.page-home .coach-story--cinema .coach-story__lines {
+  justify-items: center;
+  text-align: center;
+}
+.page-home .coach-story--cinema .coach-story__lines > b {
+  max-width: 100%;
+  text-align: center;
+}
+/* Honour the existing single navy canvas in static and animated states. */
+.page-home .coach-story,
+.page-home .coach-story__scene {
+  background-color: var(--site-bg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-home .coach-story--cinema .coach-story__tile--main > img {
+    transform: none;
+  }
+}
+
