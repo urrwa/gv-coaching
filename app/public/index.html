@@ -31,9 +31,9 @@
   <link rel="stylesheet" href="/assets/css/pages/ergebnisse.css">
   <link rel="stylesheet" href="/assets/css/pages/kontakt.css">
   <link rel="stylesheet" href="/assets/css/pages/home.css?v=strength-energy">
-  <link rel="stylesheet" href="/assets/css/footer.css?v=20261126k">
+  <link rel="stylesheet" href="/assets/css/footer.css?v=gv-glow">
   <link rel="stylesheet" href="/assets/css/loom-fixes.css?v=loom-restored">
-  <link rel="stylesheet" href="/assets/css/coaching-bento.css?v=fitcoach-four-blocks">
+  <link rel="stylesheet" href="/assets/css/coaching-bento.css?v=continuous-motion">
   <style>
     [data-single-page-section], section[id], article[id] { scroll-margin-top: 90px; }
     /* Scroll through two headlines before the coach portrait opens into the mosaic. */
@@ -124,7 +124,8 @@
   <script src="/assets/js/main.js?v=20261121-g5" defer></script>
   <script defer src="/assets/js/check.js?v=20261127-cleanup1"></script>
   <script defer src="/assets/js/pages/home.js?v=loom-restored"></script>
-  <script defer src="/assets/js/coaching-bento.js?v=fitcoach-four-blocks"></script>
+  <script defer src="/assets/js/coaching-bento.js?v=continuous-motion"></script>
+  <script defer src="/assets/js/footer-glow.js?v=gv-glow"></script>
   <script defer src="/assets/js/pages/ergebnisse.js?v=20261127-cleanup1"></script>
   <script defer src="/assets/js/pages/kontakt.js?v=20261127-cleanup1"></script>
 
@@ -395,7 +396,7 @@
             <div class="gvc-wave" aria-hidden="true">
               <svg viewBox="0 0 400 150" preserveAspectRatio="none">
                 <defs><linearGradient id="gvc-training-fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#69b1ff" stop-opacity=".25"/><stop offset="1" stop-color="#69b1ff" stop-opacity="0"/></linearGradient></defs>
-                <path d="M0 128C55 128 68 90 110 94S155 105 190 73S244 76 280 48S348 64 400 16V150H0Z" fill="url(#gvc-training-fill)"/>
+                <path class="gvc-training-area" d="M0 128C55 128 68 90 110 94S155 105 190 73S244 76 280 48S348 64 400 16V150H0Z" fill="url(#gvc-training-fill)"/>
                 <path class="gvc-wave__average" d="M0 128C65 135 100 106 150 106S245 83 285 84S360 57 400 56"/>
                 <path class="gvc-training-line" pathLength="1" d="M0 128C55 128 68 90 110 94S155 105 190 73S244 76 280 48S348 64 400 16"/>
                 <circle class="gvc-training-dot" cx="400" cy="16" r="4.5" fill="#c6e5ff"/>
@@ -1247,42 +1248,44 @@
 
 
   </main>
-  <footer class="footer footer--gv footer--cinematic" data-theme="dark" id="seitenende" data-footer-cin>
-    <div class="gv-footer__inner" data-footer-content>
-      <!-- Top: logo + tagline centered -->
-      <header class="gv-footer__header">
-        <a class="gv-footer__logo" href="#start" aria-label="GV Coaching – Startseite">
-          <img src="/assets/brand/gv-logo-white.svg?v=loom-restored" alt="GV Coaching" width="930" height="140" loading="lazy" decoding="async">
-        </a>
-        <p class="gv-footer__tagline">Bereit für deinen nächsten Schritt?</p>
-        <p class="gv-footer__sub">Lass uns über dein Ziel sprechen.</p>
-        <a class="gv-footer__cta" href="#performance-check">Coaching anfragen <span aria-hidden="true">↗</span></a>
-      </header>
-
-      <!-- Lower content: contact left, links right -->
-      <div class="gv-footer__columns">
-        <div class="gv-footer__column gv-footer__contact">
-          <h2 class="gv-footer__heading">Kontakt</h2>
-          <address class="gv-footer__address"><strong>GV Coaching · Gabriel Vogt</strong><br>Lukasstraße 17<br>75172 Pforzheim, Deutschland</address>
-          <a class="gv-footer__email" href="mailto:support@gvcoaching.net" data-href-email><span data-email-text>support@gvcoaching.net</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  <footer class="footer footer--glow" data-theme="dark" id="seitenende" data-glow-footer>
+    <div class="gv-glow__ambient" aria-hidden="true"><div class="gv-glow__base"></div><div class="gv-glow__blob gv-glow__blob--a"></div><div class="gv-glow__blob gv-glow__blob--b"></div><div class="gv-glow__grain"></div></div>
+    <div class="gv-glow__card" data-glow-card>
+      <div class="gv-glow__spotlight" aria-hidden="true"></div><div class="gv-glow__edge" aria-hidden="true"></div><div class="gv-glow__topline" aria-hidden="true"></div>
+      <div class="gv-glow__grid">
+        <div class="gv-glow__brand">
+          <a class="gv-glow__logo" href="#start" aria-label="GV Coaching – Startseite"><img src="/assets/brand/gv-logo-white.svg?v=loom-restored" alt="GV Coaching" width="930" height="140" loading="lazy" decoding="async"></a>
+          <p class="gv-glow__tagline">Mehr Kraft.<br>Mehr Energie.</p>
+          <p class="gv-glow__intro">Dein Training. Dein Alltag.<br>Persönlich begleitet von Gabriel Vogt.</p>
+          <a class="gv-glow__cta" href="#performance-check">Fitness-Check starten <span aria-hidden="true">↗</span></a>
         </div>
-        <nav class="gv-footer__column" aria-label="Footer Navigation">
-          <h2 class="gv-footer__heading">Navigation</h2>
-          <a href="#coaching">Coaching</a>
-          <a href="#ueber">Über Gabriel</a>
-          <a href="#faq">FAQ</a>
-          <a href="/impressum/">Impressum</a>
-          <a href="/datenschutz/">Datenschutz</a>
+        <nav class="gv-glow__column" aria-labelledby="footer-coaching-title">
+          <h2 id="footer-coaching-title">Dein Coaching</h2>
+          <a class="gv-glow__link" href="#coaching"><span>Das Coaching</span></a>
+          <a class="gv-glow__link" href="#ueber"><span>Über Gabriel</span></a>
+          <a class="gv-glow__link" href="#ablauf"><span>Dein Einstieg</span></a>
+          <a class="gv-glow__link" href="#faq"><span>Häufige Fragen</span></a>
+        </nav>
+        <div class="gv-glow__column gv-glow__contact">
+          <h2>Kontakt</h2>
+          <a class="gv-glow__link gv-glow__email" href="mailto:support@gvcoaching.net" data-href-email><span data-email-text>support@gvcoaching.net</span></a>
+          <address>GV Coaching · Gabriel Vogt<br>Lukasstraße 17<br>75172 Pforzheim, Deutschland</address>
+          <a class="gv-glow__link" href="#kontakt"><span>Nachricht schreiben ↗</span></a>
+        </div>
+        <nav class="gv-glow__column" aria-labelledby="footer-legal-title">
+          <h2 id="footer-legal-title">Rechtliches</h2>
+          <a class="gv-glow__link" href="/impressum/"><span>Impressum</span></a>
+          <a class="gv-glow__link" href="/datenschutz/"><span>Datenschutz</span></a>
         </nav>
       </div>
-
-      <!-- Bottom bar -->
-      <div class="gv-footer__bottom">
+      <div class="gv-glow__bottom">
         <p>© <span data-year>2026</span> GV Coaching · Gabriel Vogt</p>
-        <a class="gv-footer__back" href="#start" aria-label="Zurück nach oben">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg>
-        </a>
+        <div class="gv-glow__controls">
+          <button class="gv-glow__pause" type="button" data-glow-pause aria-pressed="false" aria-label="Footer-Animation pausieren"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10M13 5v10"/></svg><span data-glow-pause-label>Animation pausieren</span></button>
+          <a class="gv-glow__top" href="#start">Nach oben <span aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 15V5m-5 5 5-5 5 5"/></svg></span></a>
+        </div>
       </div>
+      <div class="gv-glow__wordmark-wrap" aria-hidden="true"><div class="gv-glow__wordmark" data-glow-wordmark><span class="gv-glow__wordmark-base">GV COACHING</span><span class="gv-glow__wordmark-light">GV COACHING</span></div></div>
     </div>
   </footer>
 
