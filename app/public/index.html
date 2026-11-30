@@ -811,7 +811,7 @@
 @media (prefers-reduced-motion: reduce) { .coaching-loop__point, .coaching-loop__copy { will-change: auto; } }
 /* Five stages stay in view until their complete scroll sequence has finished. */
 .coaching-loop-track { position:relative; background:var(--site-bg,#07111f); }
-.coaching-loop-track.is-scroll-driven { height:calc(var(--loop-height) + var(--loop-distance)); }
+.coaching-loop-track.is-scroll-driven { height:calc(var(--loop-height) * 2 + var(--loop-distance)); }
 .coaching-loop-track.is-scroll-driven > .coaching-loop { position:sticky; top:var(--loop-top); height:var(--loop-height); min-height:0; padding-block:clamp(24px,4svh,48px); cursor:auto; }
 .coaching-loop-track.is-scroll-driven .coaching-loop__avatar { cursor:pointer; }
 .coaching-loop__wheel { transform:scale(var(--loop-zoom,1)); transform-origin:50% 50%; }
@@ -845,9 +845,39 @@
  .coaching-loop__avatar img { will-change:auto; }
 }
 
+
+/* Upward scroll stages; the final stage stays pinned while the check covers it. */
+.coaching-loop { cursor:auto; user-select:text; }
+.coaching-loop__copy-viewport { position:relative; flex:none; width:100%; overflow:clip; }
+.is-scroll-driven .coaching-loop__copy { position:absolute; top:50%; left:0; right:0; margin:0; width:100%; display:flow-root; will-change:transform,opacity; }
+#performance-check.is-loop-next { position:relative; z-index:3; margin-top:calc(-1 * var(--loop-overlap)); background:var(--site-bg,#07111f); }
+.coaching-loop-track.is-static .coaching-loop { min-height:0; padding-block:48px; }
+.coaching-loop-track.is-static .coaching-loop__body { width:min(100%,800px); }
+.coaching-loop-track.is-static .coaching-loop__copy { position:relative; margin:0 0 64px; }
+.coaching-loop-track.is-static .coaching-loop__wheel-slot { display:none; }
+@media (min-width:768px) and (max-height:620px) {
+ .coaching-loop-track.is-scroll-driven > .coaching-loop { padding-block:16px; }
+ .coaching-loop-track.is-scroll-driven .coaching-loop__description { font-size:23px; line-height:1.3; }
+ .coaching-loop-track.is-scroll-driven .coaching-loop__eyebrow { margin-bottom:16px; }
+ .coaching-loop-track.is-scroll-driven .coaching-loop__footer { margin-top:20px; }
+}
+@media (max-width:767px) {
+ .coaching-loop-track.is-scroll-driven .coaching-loop__wheel-slot { overflow:clip; }
+ .coaching-loop-track.is-scroll-driven .coaching-loop__wheel { top:50%; right:auto; bottom:auto; left:50%; margin:-300px 0 0; }
+}
+@media (max-width:767px) and (max-height:620px) {
+ .coaching-loop-track.is-scroll-driven > .coaching-loop { padding-top:12px; }
+ .coaching-loop-track.is-scroll-driven .coaching-loop__description { font-size:18px; line-height:1.25; }
+ .coaching-loop-track.is-scroll-driven .coaching-loop__eyebrow { margin-bottom:12px; }
+ .coaching-loop-track.is-scroll-driven .coaching-loop__rule { margin-top:12px; }
+ .coaching-loop-track.is-scroll-driven .coaching-loop__title { margin-top:12px; }
+ .coaching-loop-track.is-scroll-driven .coaching-loop__footer { margin-top:14px; }
+ .coaching-loop-track.is-scroll-driven .coaching-loop__wheel-slot { flex-basis:110px; height:110px; margin-top:0; }
+}
+@media (prefers-reduced-motion:reduce) { .is-scroll-driven .coaching-loop__copy { will-change:auto; } }
 </style>
-<div class="coaching-loop-track" data-loop-track>
-<section class="coaching-loop" id="ablauf" data-theme="dark" data-coaching-loop tabindex="0" aria-labelledby="coaching-loop-title" aria-describedby="coaching-loop-help" aria-roledescription="Karussell">
+<div class="coaching-loop-track" id="ablauf" data-loop-track data-coaching-loop>
+<section class="coaching-loop" data-theme="dark" data-coaching-loop-stage tabindex="0" aria-labelledby="coaching-loop-title" aria-describedby="coaching-loop-help" aria-roledescription="Karussell">
   <div class="coaching-loop__body">
     <h2 class="coaching-loop__eyebrow" id="coaching-loop-title">Dein Start ins Coaching</h2>
     <div class="coaching-loop__copy" data-loop-copy aria-live="off" aria-atomic="true">
@@ -898,83 +928,80 @@
 <script>
 (function coachingLoop() {
   'use strict';
-  const section = document.querySelector('[data-coaching-loop]');
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded',coachingLoop,{once:true}); return; }
+  // The anchor belongs to the fixed document track, never to the sticky stage.
+  const track = document.querySelector('[data-loop-track]');
+  const section = track?.querySelector('[data-coaching-loop-stage]');
   if (!section) return;
-  const track = section.closest('[data-loop-track]');
   const items = JSON.parse(section.querySelector('[data-loop-data]').textContent);
+  const nextSection = document.getElementById('performance-check');
   const wheel = section.querySelector('[data-loop-wheel]');
   const choices = [...section.querySelectorAll('[data-loop-choice]')];
-  const copy = section.querySelector('[data-loop-copy]');
-  const description = section.querySelector('[data-loop-description]');
-  const title = section.querySelector('[data-loop-title]');
-  const step = section.querySelector('[data-loop-step]');
-  const counter = section.querySelector('[data-loop-counter]');
-  const hint = section.querySelector('[data-loop-hint]');
-  const mobile = matchMedia('(max-width: 767px)');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const template = section.querySelector('[data-loop-copy]');
+  const viewport = document.createElement('div');
+  viewport.className = 'coaching-loop__copy-viewport';
+  template.before(viewport);
+  const panels = items.map((item,index) => {
+    const panel = index ? template.cloneNode(true) : template;
+    panel.dataset.loopPanel = index;
+    panel.querySelector('[data-loop-description]').textContent = item.description;
+    panel.querySelector('[data-loop-title]').textContent = item.title;
+    panel.querySelector('[data-loop-step]').textContent = 'Schritt ' + String(index + 1).padStart(2,'0');
+    panel.querySelector('[data-loop-counter]').textContent = String(index + 1).padStart(2,'0') + ' / 05';
+    panel.querySelector('[data-loop-hint]').textContent = index === items.length - 1 ? 'Weiter zum Fitness-Check' : 'Scrollen zum nächsten Schritt';
+    viewport.append(panel);
+    return panel;
+  });
+  const mobile = matchMedia('(max-width:767px)');
+  const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   const total = items.length;
-  const clamp = (value, min = 0, max = 1) => Math.max(min, Math.min(max, value));
+  const clamp = (value,min=0,max=1) => Math.max(min,Math.min(max,value));
   const smooth = value => value * value * (3 - 2 * value);
-  const number = value => String(value + 1).padStart(2, '0');
-  let phase = 0, active = 0, frame = 0, textMotion = null;
-  let enabled = false, start = 0, travel = 0, distance = 0;
-  let drag = null, suppressClick = false, resizeFrame = 0, refreshConnected = false;
+  let phase = 0, active = 0, enabled = false, frame = 0, resizeFrame = 0;
+  let start = 0, travel = 0, distance = 0, copyHeight = 0, refreshConnected = false;
+  let pendingAnchor = location.hash === "#ablauf";
 
-  function setCopy(index, announce = false, instant = false) {
-    textMotion?.cancel();
-    copy.setAttribute('aria-live', announce ? 'polite' : 'off');
-    description.textContent = items[index].description;
-    title.textContent = items[index].title;
-    step.textContent = 'Schritt ' + number(index);
-    counter.textContent = number(index) + ' / ' + String(total).padStart(2, '0');
-    hint.textContent = enabled ? index === total - 1 ? 'Weiter zum Fitness-Check' : 'Scrollen zum nächsten Schritt' : 'Wähle ein Bild';
-    if (!instant && !reduced.matches && copy.animate) {
-      textMotion = copy.animate([
-        { opacity: .15, transform: 'translateY(18px) scale(.965)', filter: 'blur(3px)' },
-        { opacity: 1, transform: 'translateY(0) scale(1)', filter: 'blur(0)' }
-      ], { duration: 440, easing: 'cubic-bezier(.22,.61,.36,1)' });
-    }
-  }
-
-  function render(nextPhase, announce = false, instant = false) {
-    phase = clamp(nextPhase, 0, total - 1);
-    const index = Math.round(phase);
+  function render(position) {
+    const bounded = clamp(position,0,total - 1);
+    const whole = Math.floor(bounded);
+    phase = whole + smooth(bounded - whole);
+    const shownPhase = reduced.matches ? Math.round(phase) : phase;
+    active = Math.round(phase);
+    section.dataset.loopActive = String(active + 1);
+    const fraction = shownPhase - Math.floor(shownPhase);
+    const zoom = reduced.matches ? 0 : Math.sin(fraction * Math.PI);
+    wheel.style.setProperty('--loop-zoom',(1 + zoom * .025).toFixed(4));
     const spacing = mobile.matches ? 35 * Math.PI / 180 : Math.PI * 2 / total;
-    const anchor = mobile.matches ? -Math.PI / 2 : Math.PI;
-    const fraction = phase - Math.floor(phase);
-    const zoom = Math.sin(fraction * Math.PI);
-    wheel.style.setProperty('--loop-zoom', (1 + zoom * .045).toFixed(4));
-    choices.forEach((button, i) => {
-      // Keep the circular arrangement while stopping at the fifth step.
-      const delta = ((i - phase + total * 1.5) % total) - total / 2;
-      const angle = anchor + delta * spacing;
-      const proximity = Math.max(0, 1 - Math.abs(delta));
+    choices.forEach((button,index) => {
+      const delta = index - shownPhase;
+      // On the left edge of the circle: old photo goes UP, next comes from BELOW.
+      const angle = Math.PI - delta * spacing;
+      const proximity = Math.max(0,1 - Math.abs(delta));
       const point = button.parentElement;
-      point.style.setProperty('--x', (300 + 300 * Math.cos(angle)).toFixed(3) + 'px');
-      point.style.setProperty('--y', (300 + 300 * Math.sin(angle)).toFixed(3) + 'px');
-      point.style.setProperty('--size', ((64 + 60 * proximity + 18 * zoom * proximity) * (mobile.matches ? .60 : 1)).toFixed(2) + 'px');
-      point.style.setProperty('--alpha', Math.max(.18, 1 - Math.abs(delta) * (mobile.matches ? .22 : 5 / 9)).toFixed(3));
-      button.querySelector('img').style.transform = 'scale(' + (1 + .1 * zoom * proximity).toFixed(4) + ')';
-      if (i === index) button.setAttribute('aria-current', 'step');
+      point.style.setProperty('--x',(300 + 300 * Math.cos(angle)).toFixed(3) + 'px');
+      point.style.setProperty('--y',(300 + 300 * Math.sin(angle)).toFixed(3) + 'px');
+      point.style.setProperty('--size',((64 + 60 * proximity + 10 * zoom * proximity) * (mobile.matches ? .60 : 1)).toFixed(2) + 'px');
+      point.style.setProperty('--alpha',(Math.abs(delta) > 1.75 ? 0 : Math.max(.12,1 - Math.abs(delta) * .6)).toFixed(3));
+      button.querySelector('img').style.transform = 'scale(' + (1 + .07 * zoom * proximity).toFixed(4) + ')';
+      button.tabIndex = index === active ? 0 : -1;
+      if (index === active) button.setAttribute('aria-current','step');
       else button.removeAttribute('aria-current');
     });
-    if (index !== active) { active = index; setCopy(index, announce, instant); }
+    panels.forEach((panel,index) => {
+      const delta = index - shownPhase;
+      panel.setAttribute('aria-hidden',String(enabled && index !== active));
+      panel.style.transform = enabled ? `translate3d(0,${(delta * (copyHeight + 36)).toFixed(2)}px,0) translateY(-50%)` : '';
+      panel.style.opacity = enabled ? clamp(1 - Math.abs(delta) * .65).toFixed(3) : '1';
+      panel.style.visibility = !enabled || Math.abs(delta) < 1.1 ? 'visible' : 'hidden';
+    });
   }
-
   function update() {
     frame = 0;
     if (!enabled) return;
-    const progress = clamp((window.scrollY - start) / distance);
-    const position = progress * total;
-    const part = Math.floor(position);
-    // Each step has reading time, followed by a reversible zoom/rotation.
-    const next = part >= total - 1 ? total - 1 : part + smooth(clamp((position - part - .45) / .55));
-    render(next);
+    // No initial dead scroll: text and photos move as soon as the user scrolls.
+    render(clamp((window.scrollY - start) / travel,0,total - 1));
   }
-  function requestUpdate() {
-    if (enabled && !frame) frame = requestAnimationFrame(update);
-  }
-
+  function requestUpdate() { if (enabled && !frame) frame = requestAnimationFrame(update); }
   function measure() {
     resizeFrame = 0;
     if (!refreshConnected && window.ScrollTrigger) {
@@ -985,107 +1012,66 @@
       });
     }
     const previous = enabled;
-    enabled = Boolean(track) && !reduced.matches && window.innerHeight >= 600;
-    track?.classList.toggle('is-scroll-driven', enabled);
+    enabled = innerHeight >= 500;
+    track.classList.toggle('is-scroll-driven',enabled);
+    track.classList.toggle('is-static',!enabled);
+    nextSection?.classList.toggle('is-loop-next',enabled);
     if (enabled) {
-      const nav = document.getElementById('nav');
-      const top = nav ? nav.getBoundingClientRect().height : 0;
-      const height = Math.max(1, window.innerHeight - top);
-      // A natural page scroll drives the five stages; no wheel events are trapped.
-      travel = Math.max(420, height * .85);
-      distance = travel * total;
-      track.style.setProperty('--loop-top', top + 'px');
-      track.style.setProperty('--loop-height', height + 'px');
-      track.style.setProperty('--loop-distance', distance + 'px');
+      const top = document.getElementById('nav')?.getBoundingClientRect().height || 0;
+      const height = Math.max(1,innerHeight - top);
+      travel = Math.max(300,height * .82);
+      distance = travel * (total - 1);
+      track.style.setProperty('--loop-top',top + 'px');
+      track.style.setProperty('--loop-height',height + 'px');
+      track.style.setProperty('--loop-distance',distance + 'px');
+      nextSection?.style.setProperty('--loop-overlap',height + 'px');
+      copyHeight = Math.ceil(Math.max(...panels.map(panel => panel.scrollHeight)));
+      viewport.style.height = copyHeight + 'px';
       start = track.getBoundingClientRect().top + window.scrollY - top;
       update();
     } else {
-      track?.style.removeProperty('--loop-top');
-      track?.style.removeProperty('--loop-height');
-      track?.style.removeProperty('--loop-distance');
-      render(active, false, true);
+      ['--loop-top','--loop-height','--loop-distance'].forEach(name => track.style.removeProperty(name));
+      nextSection?.style.removeProperty('--loop-overlap');
+      viewport.style.removeProperty('height');
+      render(active);
     }
-    setCopy(active, false, true);
     if (previous !== enabled) {
       window.PM?.lenis?.resize();
       window.ScrollTrigger?.refresh();
     }
   }
-  function requestMeasure() {
-    if (!resizeFrame) resizeFrame = requestAnimationFrame(measure);
+  function requestMeasure() { if (!resizeFrame) resizeFrame = requestAnimationFrame(measure); }
+  function goTo(index,immediate=false) {
+    const target = clamp(index,0,total - 1);
+    if (!enabled) { panels[target].scrollIntoView({block:'center',behavior:reduced.matches ? 'instant' : 'smooth'}); return; }
+    const top = start + target * travel;
+    if (window.PM?.lenis) window.PM.lenis.scrollTo(top,{offset:0,immediate:immediate || reduced.matches,duration:.65});
+    else window.scrollTo({top,behavior:immediate || reduced.matches ? 'instant' : 'smooth'});
   }
-
-  function goTo(index, immediate = false) {
-    const target = clamp(index, 0, total - 1);
-    if (!enabled) { render(target, true, immediate); return; }
-    // Land in the reading interval, not halfway through a transition.
-    const top = start + (target + .1) * travel;
-    if (window.PM?.lenis) window.PM.lenis.scrollTo(top, { offset: 0, immediate, duration: .8 });
-    else window.scrollTo({ top, behavior: immediate || reduced.matches ? 'instant' : 'smooth' });
-  }
-  choices.forEach((button, index) => button.addEventListener('click', event => {
-    if (suppressClick) { event.preventDefault(); return; }
-    goTo(index);
+  choices.forEach((button,index) => button.addEventListener('click',() => goTo(index)));
+  document.querySelectorAll('a[href="#ablauf"]').forEach(link => link.addEventListener('click',event => {
+    event.preventDefault(); event.stopPropagation(); pendingAnchor = false;
+    history.replaceState(null,'','#ablauf'); goTo(0);
   }));
-
-  function angleAt(event) {
-    const bounds = wheel.getBoundingClientRect();
-    return Math.atan2(event.clientY - bounds.top - bounds.height / 2, event.clientX - bounds.left - bounds.width / 2);
-  }
-  section.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0 || !event.target.closest('.coaching-loop__wheel')) return;
-    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, angle: angleAt(event), phase, moved: false };
-  });
-  section.addEventListener('pointermove', event => {
-    if (!drag || event.pointerId !== drag.id) return;
-    if (!drag.moved && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 8) return;
-    if (!drag.moved) { drag.moved = true; section.setPointerCapture(event.pointerId); section.classList.add('is-dragging'); }
-    let delta = angleAt(event) - drag.angle;
-    if (delta > Math.PI) delta -= Math.PI * 2;
-    if (delta < -Math.PI) delta += Math.PI * 2;
-    const spacing = mobile.matches ? 35 * Math.PI / 180 : Math.PI * 2 / total;
-    drag.phase = clamp(drag.phase - delta / spacing, 0, total - 1);
-    drag.angle = angleAt(event);
-    if (enabled) goTo(drag.phase, true);
-    else render(drag.phase, true);
-    if (event.cancelable) event.preventDefault();
-  });
-  function release(event) {
-    if (!drag || event.pointerId !== drag.id) return;
-    const saved = drag;
-    drag = null;
-    section.classList.remove('is-dragging');
-    if (section.hasPointerCapture(event.pointerId)) section.releasePointerCapture(event.pointerId);
-    if (saved.moved) {
-      suppressClick = true;
-      setTimeout(() => { suppressClick = false; }, 0);
-      goTo(Math.round(saved.phase));
-    }
-  }
-  section.addEventListener('pointerup', release);
-  section.addEventListener('pointercancel', release);
-  section.addEventListener('lostpointercapture', event => { if (drag) release(event); });
-  section.addEventListener('keydown', event => {
-    const key = event.key;
-    if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(key)) return;
-    if ((key === 'ArrowDown' && active === total - 1) || (key === 'ArrowUp' && active === 0)) return;
+  ['wheel','touchstart','keydown'].forEach(type => window.addEventListener(type,() => { pendingAnchor = false; },{once:true,passive:true}));
+  // Optional keyboard selection; dragging is no longer part of this interaction.
+  section.addEventListener('keydown',event => {
+    if (!['ArrowRight','ArrowLeft','ArrowDown','ArrowUp','Home','End'].includes(event.key)) return;
+    if ((event.key === 'ArrowDown' && active === total - 1) || (event.key === 'ArrowUp' && active === 0)) return;
     event.preventDefault();
-    section.classList.add('is-keyboard');
-    goTo(key === 'Home' ? 0 : key === 'End' ? total - 1 : active + (key === 'ArrowRight' || key === 'ArrowDown' ? 1 : -1));
+    goTo(event.key === 'Home' ? 0 : event.key === 'End' ? total - 1 : active + (['ArrowRight','ArrowDown'].includes(event.key) ? 1 : -1));
   });
-
-  window.addEventListener('scroll', requestUpdate, { passive: true });
-  window.addEventListener('resize', requestMeasure, { passive: true });
-  window.addEventListener('pageshow', requestMeasure);
-  window.addEventListener('load', requestMeasure, { once: true });
-  mobile.addEventListener('change', requestMeasure);
-  reduced.addEventListener('change', requestMeasure);
-  document.addEventListener('pm:ready', requestMeasure, { once: true });
-  document.fonts?.ready.then(requestMeasure);
-  render(0, false, true);
+  window.addEventListener('scroll',requestUpdate,{passive:true});
+  window.addEventListener('resize',requestMeasure,{passive:true});
+  window.addEventListener('pageshow',requestMeasure);
+  window.addEventListener('load',() => { measure(); if (pendingAnchor) goTo(0,true); pendingAnchor = false; },{once:true});
+  document.addEventListener('pm:ready',requestMeasure,{once:true});
+  mobile.addEventListener('change',requestMeasure);
+  reduced.addEventListener('change',requestMeasure);
+  document.fonts?.ready.then(() => { measure(); if (pendingAnchor) goTo(0,true); });
+  render(0);
   measure();
 })();
-
 </script>
 
 <!-- ============ 10 PERFORMANCE CHECK ============ -->
