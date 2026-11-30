@@ -1249,7 +1249,7 @@
 .alltag__merge-stage { position: relative; }
 .alltag__merge-scene { --alltag-video-scale: 1.14; position: relative; isolation: isolate; overflow: hidden; background: var(--site-bg, #07111f); }
 .alltag__merge-copy { display: flex; align-items: center; justify-content: center; padding: 4rem 1rem; pointer-events: none; }
-.alltag__ks-text { display: flex; align-items: baseline; margin: 0; padding-block: .04em; overflow: hidden; font-family: var(--font-display); font-size: clamp(1.5rem, 6.2vw, 6rem); font-weight: 900; letter-spacing: .06em; text-transform: uppercase; color: #fff; line-height: 1; white-space: nowrap; }
+.alltag__ks-text { display: flex; align-items: baseline; margin: 0; padding-block: .04em; overflow: hidden; font-family: var(--font-display); font-size: clamp(.875rem, 4vw, 5rem); font-weight: 900; letter-spacing: .06em; text-transform: uppercase; color: #fff; line-height: 1; white-space: nowrap; }
 .ks-word { display: inline-block; transform-origin: 50% 100%; }
 .ks-gap { display: inline-block; width: .4em; }
 .alltag__merge-scene .alltag__video-wrap { position: relative; width: 100%; height: min(80svh, 56.25vw); min-height: 240px; overflow: hidden; background: var(--site-bg, #07111f); }
