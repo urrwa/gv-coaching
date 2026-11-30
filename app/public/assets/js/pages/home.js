@@ -61,7 +61,8 @@
         const intro = head.querySelector('.coach-story__intro');
         const titleWords = PM.splitWords(title);
         const introWords = PM.splitWords(intro);
-        gsap.fromTo(head.querySelector('.coach-story__eyebrow'), { opacity: .2, y: 14 }, {
+        const eyebrow = head.querySelector('.coach-story__eyebrow');
+        if (eyebrow) gsap.fromTo(eyebrow, { opacity: .2, y: 14 }, {
           opacity: 1, y: 0, ease: 'none', scrollTrigger: { trigger: head, start: 'top 92%', end: 'top 58%', scrub: .5 },
         });
         gsap.fromTo(titleWords, { yPercent: 105, opacity: .18 }, {
@@ -121,13 +122,13 @@
           xPercent: -50, yPercent: -50, x: 0, y: 0,
           width: fullW, height: fullH, borderRadius: 0,
         });
-        // Full-bleed: big text, bottom-left aligned, no "Dein Coach" label
+        // Keep the changing copy centred throughout the portrait and pullback.
         gsap.set(name, {
           fontSize: () => fullW() * (small() ? .10 : .075),
-          textAlign: 'left',
-          alignItems: 'flex-start',
-          justifyContent: 'flex-end',
-          padding: () => small() ? '0 20px 28px' : '0 48px 44px',
+          textAlign: 'center',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: () => small() ? '16px' : '24px',
         });
         if (nameTag) gsap.set(nameTag, { autoAlpha: 0 });
         gsap.set(tiles, {
@@ -144,7 +145,7 @@
         }
 
         // Image: start desaturated with slight zoom
-        gsap.set(image, { scale: 1.08, filter: 'grayscale(1) contrast(1.1) brightness(.92)' });
+        gsap.set(image, { scale: 1.02, filter: 'grayscale(1) contrast(1.1) brightness(.92)' });
 
         const tl = gsap.timeline({ scrollTrigger: {
           trigger: journey, start: 'top top', end: 'bottom bottom',
@@ -169,7 +170,7 @@
           { autoAlpha: 1, yPercent: 0,   duration: .16, ease: 'power2.out' }, 0.78);
 
         // Subtle image motion during full-bleed: slow drift and gradual desaturation easing
-        tl.to(image, { scale: 1.04, filter: 'grayscale(.6) contrast(1.05) brightness(.96)', duration: .55, ease: 'power1.inOut' }, 0.32);
+        tl.to(image, { scale: 1.01, filter: 'grayscale(.6) contrast(1.05) brightness(.96)', duration: .55, ease: 'power1.inOut' }, 0.32);
         tl.to(image, { scale: 1.0,  filter: 'grayscale(.2) contrast(1.02) brightness(1.0)',  duration: .40, ease: 'power1.inOut' }, 0.78);
 
         // ── PHASE B (1.0 → 1.8): Pull back from full-bleed to mid card ────────
@@ -1205,4 +1206,5 @@
   })();
 
 })();
+
 
