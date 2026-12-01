@@ -535,7 +535,7 @@
     <div class="audience__layout">
       <div class="audience__visual" data-reveal="clip">
         <div class="frame frame--4-5 frame--grade audience__frame">
-          <img class="audience__img is-active" data-audience-img="yes" src="/assets/img/gv-202612-gabriel-technique.webp" alt="Gabriel begleitet eine Kundin beim Kurzhanteltraining" width="1600" height="1073" loading="lazy" decoding="async" style="object-position:48% 40%">
+          <img class="audience__img is-active" data-audience-img="yes" src="/assets/img/gv-r2-client-mobility.webp" alt="Eine Sportlerin arbeitet mit einer Mobilitätsübung an ihrer Fitness" width="800" height="1067" loading="lazy" decoding="async" style="object-position:50% 50%">
           <img class="audience__img" data-audience-img="no" src="/assets/img/gv-r2-client-routine.webp" alt="Eine junge erwachsene Sportlerin bereitet sich auf ihre Trainingseinheit vor" width="800" height="1067" loading="lazy" decoding="async" style="object-position:50% 45%">
         </div>
       </div>
@@ -681,7 +681,7 @@
         <img class="er-loop__after" src="/assets/img/gv-r2-transform-5-after.webp" alt="" width="800" height="1067" decoding="async" loading="lazy">
       </div>
       <div class="er-loop__card er-loop__card--coach">
-        <img src="/assets/img/gv-202612-gabriel-portrait.webp" alt="" width="380" height="508" decoding="async" loading="lazy">
+        <img src="/assets/img/gv-unique-gabriel-real.webp" alt="" width="900" height="1200" decoding="async" loading="lazy">
       </div>
     </div>
   </div>
@@ -767,165 +767,132 @@
 
 </div>
 <style>
-/* Circular coaching steps: the same page canvas as the rest of GV Coaching. */
-.coaching-loop { position: relative; display: flex; flex-direction: column; min-height: max(680px, 100svh); padding: 52px 56px; overflow: clip; isolation: isolate; background: var(--site-bg, #07111f); color: #f4f1e8; cursor: grab; touch-action: pan-y; user-select: none; -webkit-font-smoothing: antialiased; }
-.coaching-loop.is-dragging { cursor: grabbing; }
-.coaching-loop:focus { outline: none; }
-.coaching-loop.is-keyboard:focus-visible { outline: 1px solid #6ea8ff; outline-offset: -6px; }
-.coaching-loop__body { position: relative; z-index: 2; display: flex; flex: 1 0 auto; flex-direction: column; justify-content: center; width: 48%; min-width: 0; }
-.coaching-loop__eyebrow { margin: 0 0 36px; font: 500 12px/1.2 var(--font-body, Inter, sans-serif); letter-spacing: 2.4px; text-transform: uppercase; color: rgba(200, 216, 240, .56); }
-.coaching-loop__copy { width: 100%; }
-.coaching-loop__description { margin: 0; font: 400 34px/1.34 var(--font-body, Inter, sans-serif); letter-spacing: -.748px; color: #f4f1e8; overflow-wrap: break-word; }
-.coaching-loop__rule { display: block; width: 28px; height: 1.6px; margin-top: 30px; background: currentColor; }
-.coaching-loop__title { margin: 26px 0 0; font: 500 14px/1.2 var(--font-body, Inter, sans-serif); letter-spacing: 1.8px; text-transform: uppercase; color: #f4f1e8; }
-.coaching-loop__step { margin: 8px 0 0; font: 400 11px/1.2 var(--font-body, Inter, sans-serif); letter-spacing: 1.8px; text-transform: uppercase; color: rgba(200, 216, 240, .56); }
-.coaching-loop__footer { display: flex; align-items: center; gap: 28px; margin-top: 44px; font: 400 12px/1.2 var(--font-body, Inter, sans-serif); letter-spacing: 2.16px; text-transform: uppercase; color: rgba(200, 216, 240, .56); }
-.coaching-loop__wheel-slot { position: absolute; inset: 0; pointer-events: none; }
-.coaching-loop__wheel { position: absolute; top: 50%; right: -126px; width: 600px; height: 600px; margin: -300px 0 0; padding: 0; list-style: none; pointer-events: none; }
-.coaching-loop__ring { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: rgba(110, 168, 255, .19); stroke-width: 1.5; pointer-events: none; }
-.coaching-loop__mark { position: absolute; left: -82px; top: 50%; width: 14px; height: 120px; transform: translateY(-50%); fill: none; stroke: #f4f1e8; stroke-width: 1.6; pointer-events: none; }
-.coaching-loop__point { position: absolute; left: 0; top: 0; width: 0; height: 0; transform: translate3d(var(--x), var(--y), 0); opacity: var(--alpha, .44); pointer-events: none; }
-.coaching-loop__avatar { position: absolute; left: 0; top: 0; display: block; width: var(--size, 64px); height: var(--size, 64px); padding: 0; overflow: hidden; border: 1.5px solid rgba(110,168,255,.36); border-radius: 50%; background: #13243b; transform: translate(-50%, -50%); cursor: inherit; pointer-events: auto; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
-.coaching-loop__avatar[aria-current="step"] { border-color: #f4f1e8; }
-.coaching-loop__avatar:focus-visible { outline: 2px solid #6ea8ff; outline-offset: 6px; }
-.coaching-loop__avatar img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, center); pointer-events: none; -webkit-user-drag: none; }
-.coaching-loop__help { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-@media (min-width: 1440px) { .coaching-loop__description { font-size: 38px; } }
-@media (min-width: 768px) and (max-width: 1023px) {
-  .coaching-loop { padding-inline: 36px; }
-  .coaching-loop__body { width: 49%; }
-  .coaching-loop__description { font-size: 28px; }
-  .coaching-loop__wheel { right: -220px; }
-}
-@media (max-width: 767px) {
-  .coaching-loop { min-height: max(760px, 100svh); padding: 25px 25px 0; }
-  .coaching-loop__body { width: 100%; }
-  .coaching-loop__eyebrow { margin-bottom: 26.64px; font-size: 8.88px; letter-spacing: 1.78px; }
-  .coaching-loop__description { font-size: 25.16px; line-height: 1.34; letter-spacing: -.5535px; }
-  .coaching-loop__rule { width: 20.72px; height: 1.2px; margin-top: 22.2px; }
-  .coaching-loop__title { margin-top: 19.24px; font-size: 10.36px; letter-spacing: 1.33px; }
-  .coaching-loop__step { margin-top: 5.92px; font-size: 8.14px; letter-spacing: 1.33px; }
-  .coaching-loop__footer { gap: 21px; margin-top: 32.56px; font-size: 9px; letter-spacing: 1.62px; }
-  .coaching-loop__wheel-slot { position: relative; inset: auto; flex: 0 0 212px; height: 212px; margin-top: 21px; }
-  .coaching-loop__wheel { top: auto; right: auto; bottom: -426px; left: 50%; margin: 0 0 0 -300px; }
-  .coaching-loop__mark { display: none; }
-}
-@media (max-width: 359px) { .coaching-loop__description { font-size: 23px; } }
-@media (prefers-reduced-motion: reduce) { .coaching-loop__point, .coaching-loop__copy { will-change: auto; } }
-/* Five stages stay in view until their complete scroll sequence has finished. */
+/* Five scroll chapters, with complete scenes and a shared page canvas. */
 .coaching-loop-track { position:relative; background:var(--site-bg,#07111f); }
+.coaching-loop { position:relative; display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); align-items:center; gap:clamp(32px,5vw,88px); padding:clamp(32px,5vw,80px) var(--gutter); background:var(--site-bg,#07111f); color:#f4f1e8; overflow:clip; isolation:isolate; touch-action:pan-y; }
+.coaching-loop:focus { outline:none; }
+.coaching-loop:focus-visible { outline:1px solid #6ea8ff; outline-offset:-6px; }
+.coaching-loop__body { min-width:0; }
+.coaching-loop__eyebrow { margin:0 0 clamp(24px,4svh,44px); font:500 12px/1.3 var(--font-body,Inter,sans-serif); letter-spacing:.18em; text-transform:uppercase; color:#93a5be; }
+.coaching-loop__copy-viewport { position:relative; width:100%; overflow:clip; }
+.coaching-loop__copy { display:flow-root; width:100%; }
+.coaching-loop__description { margin:0; max-width:26ch; font:400 clamp(24px,2.6vw,40px)/1.3 var(--font-body,Inter,sans-serif); letter-spacing:-.03em; overflow-wrap:break-word; }
+.coaching-loop__rule { display:block; width:30px; height:2px; margin-top:28px; background:#6ea8ff; }
+.coaching-loop__title { margin:24px 0 0; font:500 14px/1.4 var(--font-body,Inter,sans-serif); letter-spacing:.1em; text-transform:uppercase; }
+.coaching-loop__step { margin:7px 0 0; font:400 11px/1.3 var(--font-body,Inter,sans-serif); letter-spacing:.15em; text-transform:uppercase; color:#93a5be; }
+.coaching-loop__footer { display:flex; gap:22px; align-items:center; margin-top:32px; font:400 11px/1.4 var(--font-body,Inter,sans-serif); letter-spacing:.1em; text-transform:uppercase; color:#93a5be; }
+.coaching-loop__media { min-width:0; }
+.coaching-loop__scenes { position:relative; width:100%; aspect-ratio:3/2; overflow:hidden; border-radius:18px; background:#0e1e32; border:1px solid rgba(145,177,220,.18); }
+.coaching-loop__scene { position:absolute; inset:0; margin:0; overflow:hidden; }
+.coaching-loop__scene:not(:first-child) { visibility:hidden; }
+.coaching-loop__scene img { display:block; width:100%; height:100%; object-fit:cover; object-position:center; transform:scale(var(--loop-zoom,1)); }
+.coaching-loop__scene::after { content:""; position:absolute; inset:0; border-radius:inherit; box-shadow:inset 0 0 60px rgba(7,17,31,.12); pointer-events:none; }
+.coaching-loop__rail { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; list-style:none; margin:18px 0 0; padding:0; }
+.coaching-loop__choice { display:flex; flex-direction:column; align-items:flex-start; gap:8px; width:100%; padding:12px 0 0; border:0; border-top:2px solid rgba(145,177,220,.2); background:transparent; color:#93a5be; text-align:left; cursor:pointer; font:500 11px/1.2 var(--font-body,Inter,sans-serif); transition:color .2s,border-color .2s; }
+.coaching-loop__choice span:first-child { font-size:14px; font-variant-numeric:tabular-nums; }
+.coaching-loop__choice[aria-current="step"] { color:#fff; border-top-color:#6ea8ff; }
+.coaching-loop__choice:hover { color:#fff; }
+.coaching-loop__choice:focus-visible { outline:2px solid #6ea8ff; outline-offset:5px; }
+.coaching-loop__help { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .coaching-loop-track.is-scroll-driven { height:calc(var(--loop-height) * 2 + var(--loop-distance)); }
-.coaching-loop-track.is-scroll-driven > .coaching-loop { position:sticky; top:var(--loop-top); height:var(--loop-height); min-height:0; padding-block:clamp(24px,4svh,48px); cursor:auto; }
-.coaching-loop-track.is-scroll-driven .coaching-loop__avatar { cursor:pointer; }
-.coaching-loop__wheel { transform:scale(var(--loop-zoom,1)); transform-origin:50% 50%; }
-.coaching-loop__copy { transform-origin:left center; }
-.coaching-loop__avatar img { will-change:transform; }
-.coaching-loop-track.is-scroll-driven .coaching-loop__footer { margin-top:clamp(22px,4svh,44px); }
-.coaching-loop-track.is-scroll-driven .coaching-loop__wheel-slot { touch-action:pan-y; }
-@media (min-width:768px) and (max-height:760px) {
- .coaching-loop-track.is-scroll-driven .coaching-loop__description { font-size:clamp(25px,2.65vw,32px); }
- .coaching-loop-track.is-scroll-driven .coaching-loop__eyebrow { margin-bottom:24px; }
- .coaching-loop-track.is-scroll-driven .coaching-loop__rule { margin-top:22px; }
- .coaching-loop-track.is-scroll-driven .coaching-loop__title { margin-top:20px; }
+.coaching-loop-track.is-scroll-driven > .coaching-loop { position:sticky; top:var(--loop-top); height:var(--loop-height); min-height:0; padding-block:clamp(24px,4svh,48px); }
+.is-scroll-driven .coaching-loop__copy { position:absolute; top:50%; left:0; right:0; margin:0; will-change:transform,opacity; }
+.is-scroll-driven .coaching-loop__scene { will-change:transform,opacity; }
+#performance-check.is-loop-next { position:relative; z-index:3; margin-top:calc(-1 * var(--loop-overlap)); background:var(--site-bg,#07111f); }
+.coaching-loop-track.is-static .coaching-loop { display:block; padding-block:48px; }
+.coaching-loop-track.is-static .coaching-loop__body { width:min(100%,1100px); margin:auto; }
+.coaching-loop-track.is-static .coaching-loop__copy { display:grid; grid-template-columns:1fr 1fr; column-gap:40px; margin-bottom:56px; }
+.coaching-loop-track.is-static .coaching-loop__copy > :not(.coaching-loop__scene) { grid-column:1; }
+.coaching-loop-track.is-static .coaching-loop__scene { position:relative; grid-column:2; grid-row:1/6; aspect-ratio:3/2; border-radius:16px; visibility:visible; }
+.coaching-loop-track.is-static .coaching-loop__media { display:none; }
+.coaching-loop-track.is-static .coaching-loop__footer { display:none; }
+/* The assessment forms one balanced composition, including its photograph. */
+#performance-check .pc__layout { grid-template-areas:"intro" "visual" "form"; align-items:stretch; gap:24px; }
+#performance-check .pc__intro { gap:12px; align-content:start; }
+#performance-check .pc__intro .h2 { max-width:17ch; font-size:clamp(2.1rem,3.4vw,3.6rem); line-height:1.08; }
+#performance-check .pc__intro .lead { max-width:36ch; font-size:clamp(1rem,1.25vw,1.15rem); line-height:1.5; }
+#performance-check .pc__visual { aspect-ratio:3/2; border-radius:16px; min-width:0; }
+#performance-check .pc__visual img { width:100%; height:100%; object-fit:cover; object-position:center; }
+#performance-check .check__shell { display:flex; flex-direction:column; border-radius:16px; height:100%; }
+#performance-check .check__body { flex:1 0 auto; padding:clamp(20px,2.4vw,36px); }
+#performance-check .check__nav { margin-top:auto; padding:20px clamp(20px,2.4vw,36px); }
+#performance-check .check__top { padding:20px clamp(20px,2.4vw,36px); }
+#performance-check .check__q { font-size:clamp(1.4rem,2.2vw,2.15rem); line-height:1.18; margin-bottom:20px; }
+#performance-check .opt { min-height:96px; padding:16px; }
+@media (min-width:960px) {
+ #performance-check .pc__layout { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); grid-template-areas:"intro form" "visual form"; grid-template-rows:auto minmax(300px,1fr); column-gap:clamp(28px,3.5vw,60px); }
+ #performance-check .pc__visual { aspect-ratio:auto; min-height:clamp(320px,27vw,460px); }
+ #performance-check .pc__form > .check { height:100%; }
+}
+@media (min-width:768px) and (max-height:700px) {
+ .coaching-loop__description { font-size:clamp(22px,2.4vw,30px); }
+ .coaching-loop__eyebrow { margin-bottom:20px; }
+ .coaching-loop__scenes { max-height:calc(var(--loop-height) - 150px); aspect-ratio:3/2; }
+ .coaching-loop__rule { margin-top:20px; }
+ .coaching-loop__title { margin-top:18px; }
+ .coaching-loop__footer { margin-top:20px; }
 }
 @media (max-width:767px) {
- .coaching-loop-track.is-scroll-driven > .coaching-loop { padding-top:24px; padding-bottom:0; }
- .coaching-loop-track.is-scroll-driven .coaching-loop__body { flex:1 1 auto; justify-content:center; }
- .coaching-loop-track.is-scroll-driven .coaching-loop__wheel-slot { flex:0 0 180px; height:180px; margin-top:12px; }
- .coaching-loop-track.is-scroll-driven .coaching-loop__wheel { bottom:-430px; }
- .coaching-loop-track.is-scroll-driven .coaching-loop__eyebrow { margin-bottom:22px; }
- .coaching-loop-track.is-scroll-driven .coaching-loop__footer { gap:18px; margin-top:24px; font-size:8px; letter-spacing:1.2px; }
+ .coaching-loop { grid-template-columns:1fr; gap:24px; }
+ .coaching-loop-track.is-scroll-driven > .coaching-loop { display:flex; flex-direction:column; justify-content:center; gap:22px; padding-block:24px; }
+ .coaching-loop__body,.coaching-loop__media { width:100%; }
+ .coaching-loop__eyebrow { margin-bottom:18px; font-size:10px; }
+ .coaching-loop__description { font-size:clamp(21px,5.6vw,28px); max-width:32ch; }
+ .coaching-loop__rule { margin-top:18px; }
+ .coaching-loop__title { margin-top:16px; font-size:11px; }
+ .coaching-loop__step { font-size:10px; }
+ .coaching-loop__footer { margin-top:18px; font-size:9px; gap:16px; }
+ .coaching-loop__scenes { max-height:35svh; border-radius:12px; }
+ .coaching-loop__rail { margin-top:12px; gap:7px; }
+ .coaching-loop__choice { gap:6px; padding-top:9px; font-size:9px; }
+ .coaching-loop__choice span:first-child { font-size:12px; }
+ .coaching-loop-track.is-static .coaching-loop__copy { display:block; }
+ .coaching-loop-track.is-static .coaching-loop__scene { margin-top:24px; }
 }
-@media (max-width:767px) and (max-height:760px) {
- .coaching-loop-track.is-scroll-driven .coaching-loop__description { font-size:clamp(20px,6vw,23px); line-height:1.3; }
- .coaching-loop-track.is-scroll-driven .coaching-loop__rule { margin-top:17px; }
- .coaching-loop-track.is-scroll-driven .coaching-loop__title { margin-top:15px; }
- .coaching-loop-track.is-scroll-driven .coaching-loop__footer { margin-top:20px; }
- .coaching-loop-track.is-scroll-driven .coaching-loop__wheel-slot { flex-basis:160px; height:160px; margin-top:10px; }
+@media (max-width:767px) and (max-height:650px) {
+ .coaching-loop-track.is-scroll-driven > .coaching-loop { gap:14px; padding-block:14px; }
+ .coaching-loop__description { font-size:19px; }
+ .coaching-loop__eyebrow { margin-bottom:12px; }
+ .coaching-loop__rule { margin-top:12px; }
+ .coaching-loop__title { margin-top:12px; }
+ .coaching-loop__footer { margin-top:12px; }
+ .coaching-loop__scenes { max-height:29svh; }
 }
 @media (prefers-reduced-motion:reduce) {
- .coaching-loop__wheel,.coaching-loop__avatar img { transform:none!important; }
- .coaching-loop__avatar img { will-change:auto; }
+ .coaching-loop__choice { transition:none; }
+ .coaching-loop__scene img { transform:none; }
 }
-
-
-/* Upward scroll stages; the final stage stays pinned while the check covers it. */
-.coaching-loop { cursor:auto; user-select:text; }
-.coaching-loop__copy-viewport { position:relative; flex:none; width:100%; overflow:clip; }
-.is-scroll-driven .coaching-loop__copy { position:absolute; top:50%; left:0; right:0; margin:0; width:100%; display:flow-root; will-change:transform,opacity; }
-#performance-check.is-loop-next { position:relative; z-index:3; margin-top:calc(-1 * var(--loop-overlap)); background:var(--site-bg,#07111f); }
-.coaching-loop-track.is-static .coaching-loop { min-height:0; padding-block:48px; }
-.coaching-loop-track.is-static .coaching-loop__body { width:min(100%,800px); }
-.coaching-loop-track.is-static .coaching-loop__copy { position:relative; margin:0 0 64px; }
-.coaching-loop-track.is-static .coaching-loop__wheel-slot { display:none; }
-@media (min-width:768px) and (max-height:620px) {
- .coaching-loop-track.is-scroll-driven > .coaching-loop { padding-block:16px; }
- .coaching-loop-track.is-scroll-driven .coaching-loop__description { font-size:23px; line-height:1.3; }
- .coaching-loop-track.is-scroll-driven .coaching-loop__eyebrow { margin-bottom:16px; }
- .coaching-loop-track.is-scroll-driven .coaching-loop__footer { margin-top:20px; }
-}
-@media (max-width:767px) {
- .coaching-loop-track.is-scroll-driven .coaching-loop__wheel-slot { overflow:clip; }
- .coaching-loop-track.is-scroll-driven .coaching-loop__wheel { top:50%; right:auto; bottom:auto; left:50%; margin:-300px 0 0; }
-}
-@media (max-width:767px) and (max-height:620px) {
- .coaching-loop-track.is-scroll-driven > .coaching-loop { padding-top:12px; }
- .coaching-loop-track.is-scroll-driven .coaching-loop__description { font-size:18px; line-height:1.25; }
- .coaching-loop-track.is-scroll-driven .coaching-loop__eyebrow { margin-bottom:12px; }
- .coaching-loop-track.is-scroll-driven .coaching-loop__rule { margin-top:12px; }
- .coaching-loop-track.is-scroll-driven .coaching-loop__title { margin-top:12px; }
- .coaching-loop-track.is-scroll-driven .coaching-loop__footer { margin-top:14px; }
- .coaching-loop-track.is-scroll-driven .coaching-loop__wheel-slot { flex-basis:110px; height:110px; margin-top:0; }
-}
-@media (prefers-reduced-motion:reduce) { .is-scroll-driven .coaching-loop__copy { will-change:auto; } }
 </style>
 <div class="coaching-loop-track" id="ablauf" data-loop-track data-coaching-loop>
 <section class="coaching-loop" data-theme="dark" data-coaching-loop-stage tabindex="0" aria-labelledby="coaching-loop-title" aria-describedby="coaching-loop-help" aria-roledescription="Karussell">
   <div class="coaching-loop__body">
     <h2 class="coaching-loop__eyebrow" id="coaching-loop-title">Dein Start ins Coaching</h2>
     <div class="coaching-loop__copy" data-loop-copy aria-live="off" aria-atomic="true">
-      <p class="coaching-loop__description" data-loop-description>Beschreibe dein Ziel, deinen aktuellen Stand und deinen Alltag im Fitness-Check. Anschließend sendest du mir deine Antworten per E-Mail.</p>
+      <p class="coaching-loop__description" data-loop-description>Im Fitness-Check beschreibst du dein Ziel, deinen aktuellen Stand und deinen Alltag.</p>
       <span class="coaching-loop__rule" aria-hidden="true"></span>
       <h3 class="coaching-loop__title" data-loop-title>Deine Ausgangslage schildern</h3>
       <p class="coaching-loop__step" data-loop-step>Schritt 01</p>
       <div class="coaching-loop__footer"><span data-loop-counter>01 / 05</span><span data-loop-hint>Scrollen zum nächsten Schritt</span></div>
     </div>
   </div>
-  <div class="coaching-loop__wheel-slot">
-    <div class="coaching-loop__wheel" data-loop-wheel>
-      <svg class="coaching-loop__ring" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="300"/><line x1="67.812" y1="131.306" x2="57.295" y2="123.664"/><line x1="388.688" y1="27.047" x2="392.705" y2="14.683"/><line x1="587.000" y1="300.000" x2="600.000" y2="300.000"/><line x1="388.688" y1="572.953" x2="392.705" y2="585.317"/><line x1="67.812" y1="468.694" x2="57.295" y2="476.336"/></svg>
-      <svg class="coaching-loop__mark" viewBox="0 0 14 120" aria-hidden="true"><path d="M13 1H1v118h12"/></svg>
-      <ol style="display:contents" aria-label="Die fünf Schritte zum Coaching">
-        <li class="coaching-loop__point" style="--x:0.000px;--y:300.000px;--size:108px;--alpha:1.000;--focus:50% 50%">
-          <button class="coaching-loop__avatar" type="button" data-loop-choice="0" aria-label="Schritt 01: Deine Ausgangslage schildern" aria-current="step">
-            <img src="/assets/img/gv-202612-avatar-portrait.webp" alt="" width="108" height="108" loading="lazy" decoding="async" draggable="false">
-          </button>
-        </li>
-        <li class="coaching-loop__point" style="--x:207.295px;--y:14.683px;--size:64px;--alpha:0.444;--focus:50% 50%">
-          <button class="coaching-loop__avatar" type="button" data-loop-choice="1" aria-label="Schritt 02: Persönlich kennenlernen">
-            <img src="/assets/img/gv-202612-avatar-consultation.webp" alt="" width="108" height="108" loading="lazy" decoding="async" draggable="false">
-          </button>
-        </li>
-        <li class="coaching-loop__point" style="--x:542.705px;--y:123.664px;--size:64px;--alpha:0.180;--focus:50% 50%">
-          <button class="coaching-loop__avatar" type="button" data-loop-choice="2" aria-label="Schritt 03: Die Grundlage schaffen">
-            <img src="/assets/img/gv-202612-avatar-planning.webp" alt="" width="108" height="108" loading="lazy" decoding="async" draggable="false">
-          </button>
-        </li>
-        <li class="coaching-loop__point" style="--x:542.705px;--y:476.336px;--size:64px;--alpha:0.180;--focus:50% 50%">
-          <button class="coaching-loop__avatar" type="button" data-loop-choice="3" aria-label="Schritt 04: Mit deinem ersten Plan starten">
-            <img src="/assets/img/gv-202612-avatar-technique.webp" alt="" width="108" height="108" loading="lazy" decoding="async" draggable="false">
-          </button>
-        </li>
-        <li class="coaching-loop__point" style="--x:207.295px;--y:585.317px;--size:64px;--alpha:0.444;--focus:50% 50%">
-          <button class="coaching-loop__avatar" type="button" data-loop-choice="4" aria-label="Schritt 05: Dranbleiben und nachsteuern">
-            <img src="/assets/img/gv-202612-avatar-review.webp" alt="" width="108" height="108" loading="lazy" decoding="async" draggable="false">
-          </button>
-        </li>
-      </ol>
-    </div>
-  </div>
-  <p class="coaching-loop__help" id="coaching-loop-help">Scrolle durch die fünf Schritte. Nach Schritt fünf geht es zum nächsten Abschnitt. Mit den Pfeiltasten oder einem Bild kannst du einen Schritt direkt wählen.</p>
-  <script type="application/json" data-loop-data>[{"title": "Deine Ausgangslage schildern", "description": "Beschreibe dein Ziel, deinen aktuellen Stand und deinen Alltag im Fitness-Check. Anschließend sendest du mir deine Antworten per E-Mail.", "image": "/assets/img/gv-202612-avatar-portrait.webp", "focus": "50% 50%"}, {"title": "Persönlich kennenlernen", "description": "Wir lernen uns kennen und klären deine Fragen. Du erfährst, wie ich dich begleite und was das Coaching kostet. Danach entscheidest du in Ruhe.", "image": "/assets/img/gv-202612-avatar-consultation.webp", "focus": "50% 50%"}, {"title": "Die Grundlage schaffen", "description": "Wir stimmen Trainingstage, Ausstattung und Essgewohnheiten auf dein Ziel ab. So entsteht eine Grundlage, die zu deinen Möglichkeiten und deinem Alltag passt.", "image": "/assets/img/gv-202612-avatar-planning.webp", "focus": "50% 50%"}, {"title": "Mit deinem ersten Plan starten", "description": "Du erhältst deinen Trainings- und Ernährungsplan und setzt die ersten Schritte um. Im ersten wöchentlichen Check-in besprechen wir deine Erfahrungen und offenen Fragen.", "image": "/assets/img/gv-202612-avatar-technique.webp", "focus": "50% 50%"}, {"title": "Dranbleiben und nachsteuern", "description": "Über 6 Monate bleiben wir im Austausch: mit wöchentlichen Check-ins und monatlichen Gesprächen. Wir prüfen deinen Verlauf und passen den Plan bei Bedarf an.", "image": "/assets/img/gv-202612-avatar-review.webp", "focus": "50% 50%"}]</script>
+  <div class="coaching-loop__media">
+<div class="coaching-loop__scenes" data-loop-wheel>
+<figure class="coaching-loop__scene" data-loop-scene="0"><img src="/assets/img/gv-unique-scene-01.webp" alt="Eine Sportlerin beschreibt ihr Trainingsziel im Fitness-Check auf ihrem Smartphone" width="1600" height="1073" loading="lazy" decoding="async"></figure>
+<figure class="coaching-loop__scene" data-loop-scene="1"><img src="/assets/img/gv-unique-scene-02.webp" alt="Gabriel begrüßt einen Kunden zum ersten persönlichen Kennenlernen im Fitnessstudio" width="1600" height="1073" loading="lazy" decoding="async"></figure>
+<figure class="coaching-loop__scene" data-loop-scene="2"><img src="/assets/img/gv-unique-scene-03.webp" alt="Ein Wochenplan mit Trainingsausrüstung und vorbereiteter Mahlzeit für einen passenden Alltag" width="1600" height="1073" loading="lazy" decoding="async"></figure>
+<figure class="coaching-loop__scene" data-loop-scene="3"><img src="/assets/img/gv-unique-scene-04.webp" alt="Gabriel begleitet eine Sportlerin bei ihrer ersten Kniebeuge mit einer Kettlebell" width="1600" height="1073" loading="lazy" decoding="async"></figure>
+<figure class="coaching-loop__scene" data-loop-scene="4"><img src="/assets/img/gv-unique-scene-05.webp" alt="Gabriel und ein Kunde besprechen ihr Trainingsprotokoll und bestätigen den Fortschritt mit einem Faustgruß" width="1600" height="1073" loading="lazy" decoding="async"></figure>
+</div>
+<ol class="coaching-loop__rail" aria-label="Die fünf Schritte zum Coaching">
+<li><button class="coaching-loop__choice" type="button" data-loop-choice="0" aria-label="Schritt 01: Deine Ausgangslage schildern" aria-current="step"><span>01</span><span>Ziel</span></button></li>
+<li><button class="coaching-loop__choice" type="button" data-loop-choice="1" aria-label="Schritt 02: Persönlich kennenlernen"><span>02</span><span>Gespräch</span></button></li>
+<li><button class="coaching-loop__choice" type="button" data-loop-choice="2" aria-label="Schritt 03: Die Grundlage schaffen"><span>03</span><span>Plan</span></button></li>
+<li><button class="coaching-loop__choice" type="button" data-loop-choice="3" aria-label="Schritt 04: Mit deinem ersten Plan starten"><span>04</span><span>Start</span></button></li>
+<li><button class="coaching-loop__choice" type="button" data-loop-choice="4" aria-label="Schritt 05: Dranbleiben und nachsteuern"><span>05</span><span>Check-in</span></button></li>
+</ol>
+</div>
+  <p class="coaching-loop__help" id="coaching-loop-help">Scrolle durch die fünf Schritte. Nach Schritt fünf geht es zum nächsten Abschnitt. Mit den Pfeiltasten oder den nummerierten Schaltflächen kannst du einen Schritt direkt wählen.</p>
+  <script type="application/json" data-loop-data>[{"title": "Deine Ausgangslage schildern", "description": "Im Fitness-Check beschreibst du dein Ziel, deinen aktuellen Stand und deinen Alltag."}, {"title": "Persönlich kennenlernen", "description": "Wir klären deine Fragen, den Ablauf und die Kosten. Danach entscheidest du in Ruhe."}, {"title": "Die Grundlage schaffen", "description": "Trainingstage, Ausstattung und Ernährung: Wir planen so, dass es zu deinem Alltag passt."}, {"title": "Mit deinem ersten Plan starten", "description": "Du setzt deinen Trainings- und Ernährungsplan um. Im ersten Check-in klären wir deine Fragen."}, {"title": "Dranbleiben und nachsteuern", "description": "Über sechs Monate prüfen wir deinen Fortschritt und passen deinen Plan in regelmäßigen Check-ins an."}]</script>
 </section>
 </div>
 <script>
@@ -940,6 +907,7 @@
   const nextSection = document.getElementById('performance-check');
   const wheel = section.querySelector('[data-loop-wheel]');
   const choices = [...section.querySelectorAll('[data-loop-choice]')];
+  const scenes = [...section.querySelectorAll('[data-loop-scene]')];
   const template = section.querySelector('[data-loop-copy]');
   const viewport = document.createElement('div');
   viewport.className = 'coaching-loop__copy-viewport';
@@ -974,21 +942,17 @@
     const fraction = shownPhase - Math.floor(shownPhase);
     const zoom = reduced.matches ? 0 : Math.sin(fraction * Math.PI);
     wheel.style.setProperty('--loop-zoom',(1 + zoom * .025).toFixed(4));
-    const spacing = mobile.matches ? 35 * Math.PI / 180 : Math.PI * 2 / total;
     choices.forEach((button,index) => {
-      const delta = index - shownPhase;
-      // On the left edge of the circle: old photo goes UP, next comes from BELOW.
-      const angle = Math.PI - delta * spacing;
-      const proximity = Math.max(0,1 - Math.abs(delta));
-      const point = button.parentElement;
-      point.style.setProperty('--x',(300 + 300 * Math.cos(angle)).toFixed(3) + 'px');
-      point.style.setProperty('--y',(300 + 300 * Math.sin(angle)).toFixed(3) + 'px');
-      point.style.setProperty('--size',((64 + 60 * proximity + 10 * zoom * proximity) * (mobile.matches ? .60 : 1)).toFixed(2) + 'px');
-      point.style.setProperty('--alpha',(Math.abs(delta) > 1.75 ? 0 : Math.max(.12,1 - Math.abs(delta) * .6)).toFixed(3));
-      button.querySelector('img').style.transform = 'scale(' + (1 + .07 * zoom * proximity).toFixed(4) + ')';
-      button.tabIndex = index === active ? 0 : -1;
+      button.tabIndex = 0;
       if (index === active) button.setAttribute('aria-current','step');
       else button.removeAttribute('aria-current');
+    });
+    scenes.forEach((scene,index) => {
+      const delta = index - shownPhase;
+      scene.setAttribute('aria-hidden',String(enabled && index !== active));
+      scene.style.transform = enabled ? `translate3d(0,${(delta * 110).toFixed(3)}%,0)` : '';
+      scene.style.opacity = enabled ? clamp(1 - Math.abs(delta) * .3).toFixed(3) : '1';
+      scene.style.visibility = !enabled || Math.abs(delta) < 1.1 ? 'visible' : 'hidden';
     });
     panels.forEach((panel,index) => {
       const delta = index - shownPhase;
@@ -1015,10 +979,12 @@
       });
     }
     const previous = enabled;
-    enabled = innerHeight >= 500;
+    enabled = innerHeight >= 500 && !reduced.matches;
     track.classList.toggle('is-scroll-driven',enabled);
     track.classList.toggle('is-static',!enabled);
     nextSection?.classList.toggle('is-loop-next',enabled);
+    // Move the same image into its text chapter for the static fallback; never clone it.
+    scenes.forEach((scene,index) => (enabled ? wheel : panels[index]).append(scene));
     if (enabled) {
       const top = document.getElementById('nav')?.getBoundingClientRect().height || 0;
       const height = Math.max(1,innerHeight - top);
@@ -1082,14 +1048,13 @@
   <div class="container pc__layout">
     <div class="pc__intro">
       <h2 class="h2" id="pc-title">Kostenloser Fitness-Check</h2>
-      <p class="lead">Acht kurze Fragen zu deinem Ziel und deiner aktuellen Situation. Ich lese deine Antworten persönlich und schätze mit dir ein, ob mein Coaching zu dir passt.</p>
-      <p class="small muted">Kostenlos und unverbindlich. Am Ende sendest du deine Antworten per E-Mail.</p>
+      <p class="lead">8 kurze Fragen. Eine persönliche Einschätzung von Gabriel.</p>
     </div>
     <div class="pc__form">
       <div class="check" data-check data-check-source="homepage"></div>
     </div>
     <div class="pc__visual frame frame--grade">
-      <img src="/assets/img/gv-202612-gabriel-consultation.webp" alt="Gabriel im persönlichen Gespräch mit einem Kunden über sein Trainingsziel" width="1600" height="1073" loading="lazy" decoding="async" style="object-position:60% 35%">
+      <img src="/assets/img/gv-unique-scene-06.webp" alt="Gabriel prüft die Antworten eines Fitness-Checks auf seinem Tablet" width="1600" height="1073" loading="lazy" decoding="async" style="object-position:50% 45%">
     </div>
   </div>
 </section>
