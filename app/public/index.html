@@ -877,11 +877,11 @@
   </div>
   <div class="coaching-loop__media">
 <div class="coaching-loop__scenes" data-loop-wheel>
-<figure class="coaching-loop__scene" data-loop-scene="0"><img src="/assets/img/gv-unique-scene-01.webp" alt="Eine Sportlerin beschreibt ihr Trainingsziel im Fitness-Check auf ihrem Smartphone" width="1600" height="1073" loading="lazy" decoding="async"></figure>
-<figure class="coaching-loop__scene" data-loop-scene="1"><img src="/assets/img/gv-unique-scene-02.webp" alt="Gabriel begrüßt einen Kunden zum ersten persönlichen Kennenlernen im Fitnessstudio" width="1600" height="1073" loading="lazy" decoding="async"></figure>
-<figure class="coaching-loop__scene" data-loop-scene="2"><img src="/assets/img/gv-unique-scene-03.webp" alt="Ein Wochenplan mit Trainingsausrüstung und vorbereiteter Mahlzeit für einen passenden Alltag" width="1600" height="1073" loading="lazy" decoding="async"></figure>
-<figure class="coaching-loop__scene" data-loop-scene="3"><img src="/assets/img/gv-unique-scene-04.webp" alt="Gabriel begleitet eine Sportlerin bei ihrer ersten Kniebeuge mit einer Kettlebell" width="1600" height="1073" loading="lazy" decoding="async"></figure>
-<figure class="coaching-loop__scene" data-loop-scene="4"><img src="/assets/img/gv-unique-scene-05.webp" alt="Gabriel und ein Kunde besprechen ihr Trainingsprotokoll und bestätigen den Fortschritt mit einem Faustgruß" width="1600" height="1073" loading="lazy" decoding="async"></figure>
+<figure class="coaching-loop__scene" data-loop-scene="0"><img src="/assets/img/gv-unique-scene-01.webp" alt="Eine Sportlerin beschreibt ihr Trainingsziel im Fitness-Check auf ihrem Smartphone" width="1600" height="1073" loading="eager" fetchpriority="low" decoding="async"></figure>
+<figure class="coaching-loop__scene" data-loop-scene="1"><img src="/assets/img/gv-unique-scene-02.webp" alt="Gabriel begrüßt einen Kunden zum ersten persönlichen Kennenlernen im Fitnessstudio" width="1600" height="1073" loading="eager" fetchpriority="low" decoding="async"></figure>
+<figure class="coaching-loop__scene" data-loop-scene="2"><img src="/assets/img/gv-unique-scene-03.webp" alt="Ein Wochenplan mit Trainingsausrüstung und vorbereiteter Mahlzeit für einen passenden Alltag" width="1600" height="1073" loading="eager" fetchpriority="low" decoding="async"></figure>
+<figure class="coaching-loop__scene" data-loop-scene="3"><img src="/assets/img/gv-unique-scene-04.webp" alt="Gabriel begleitet eine Sportlerin bei ihrer ersten Kniebeuge mit einer Kettlebell" width="1600" height="1073" loading="eager" fetchpriority="low" decoding="async"></figure>
+<figure class="coaching-loop__scene" data-loop-scene="4"><img src="/assets/img/gv-unique-scene-05.webp" alt="Gabriel und ein Kunde besprechen ihr Trainingsprotokoll und bestätigen den Fortschritt mit einem Faustgruß" width="1600" height="1073" loading="eager" fetchpriority="low" decoding="async"></figure>
 </div>
 <ol class="coaching-loop__rail" aria-label="Die fünf Schritte zum Coaching">
 <li><button class="coaching-loop__choice" type="button" data-loop-choice="0" aria-label="Schritt 01: Deine Ausgangslage schildern" aria-current="step"><span>01</span><span>Ziel</span></button></li>
@@ -994,7 +994,7 @@
       track.style.setProperty('--loop-height',height + 'px');
       track.style.setProperty('--loop-distance',distance + 'px');
       nextSection?.style.setProperty('--loop-overlap',height + 'px');
-      copyHeight = Math.ceil(Math.max(...panels.map(panel => panel.scrollHeight)));
+      copyHeight = Math.ceil(Math.max(...panels.map(panel => panel.getBoundingClientRect().height))) + 32;
       viewport.style.height = copyHeight + 'px';
       start = track.getBoundingClientRect().top + window.scrollY - top;
       update();
