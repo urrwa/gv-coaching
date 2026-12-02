@@ -10,7 +10,7 @@ window.PM_CONFIG = {
 
   // Kontakt: Domain und Support-Adresse am 24.11.2026 bestätigt.
   // Ohne formEndpoint wird nur ein lokaler E-Mail-Entwurf geöffnet; kein Versand wird behauptet.
-  contactEmail: "support@gvcoaching.net",          // z. B. "hallo@deine-domain.de"
+  contactEmail: "gabriel.vogtcoaching@freenet.de",          // z. B. "hallo@deine-domain.de"
   whatsapp: "",              // internationale Nummer ohne "+", z. B. "4915112345678"
 
   // Social
