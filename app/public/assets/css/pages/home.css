@@ -1626,6 +1626,14 @@
   .g5.is-horizontal .g5__big { font-size: 2rem; }
   .g5.is-horizontal .g5__name { font-size: clamp(1.5rem, 4svh, 2rem); }
 }
+/* Fit the pinned journey inside shorter laptop browser windows. */
+@media (min-width: 1024px) and (max-height: 699px) {
+  .g5.is-horizontal .g5__stage-media {
+    min-height: 0 !important;
+    height: 43svh;
+    aspect-ratio: auto;
+  }
+}
 @media (max-width: 767px) {
   .g5__stage-media { max-height: 24rem; }
 }
