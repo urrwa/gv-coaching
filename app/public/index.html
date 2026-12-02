@@ -148,7 +148,7 @@
         "@type": "Person",
         "name": "Gabriel Vogt"
       },
-      "email": "support@gvcoaching.net",
+      "email": "gabriel.vogtcoaching@freenet.de",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Lukasstraße 17",
@@ -253,90 +253,66 @@
 
 
   <style id="gv-apex-hero-style">
-    /* Apex-inspired composition, adapted to GV's continuous navy canvas. */
-    .gv-hero { position:relative; isolation:isolate; background:var(--site-bg,#07111f); color:#f5f7fc; overflow:clip; }
-    .gv-hero__stage { position:relative; min-height:800px; height:100svh; max-height:1080px; }
-    .gv-hero__glow { position:absolute; inset:10% 17% -10%; background:radial-gradient(ellipse,rgba(36,96,219,.2),rgba(7,17,31,0) 67%); pointer-events:none; }
-    .gv-hero__portrait { position:absolute; z-index:0; left:50%; top:82px; bottom:0; width:min(59vw,830px); margin:0; transform:translateX(-50%) translateY(var(--hero-travel,0px)); transform-origin:center bottom; }
-    .gv-hero__portrait img { width:100%; height:100%; object-fit:cover; object-position:50% 12%; mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent); }
-    .gv-hero__portrait::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,#07111f,transparent 12%),linear-gradient(0deg,#07111f 0%,rgba(7,17,31,.12) 22%,transparent 50%); pointer-events:none; }
-    .gv-hero__layout { position:relative; width:min(1440px,90%); height:100%; min-height:inherit; margin:auto; }
-    .gv-hero__intro { position:absolute; z-index:2; top:clamp(160px,21vh,230px); left:0; max-width:470px; }
-    .gv-hero__eyebrow { margin:0 0 20px; color:#a6b9d5; font:500 .8125rem/1.4 var(--font-body,sans-serif); letter-spacing:.12em; text-transform:uppercase; }
-    .gv-hero h1 { margin:0; color:#f5f7fc; font-family:var(--font-display); font-size:clamp(3.4rem,5.3vw,5.5rem); font-weight:600; line-height:1; letter-spacing:-.055em; text-transform:uppercase; }
+    /* GV identity with the reference's left navigation, shoulder portrait and central brand plate. */
+    .gv-hero { position:relative; isolation:isolate; overflow:clip; color:#f5f7fc; background:var(--site-bg,#07111f); }
+    .gv-hero__stage { position:relative; height:100svh; min-height:720px; max-height:1100px; }
+    .gv-hero__portrait { position:absolute; left:50%; top:0; bottom:0; width:min(48vw,790px); margin:0; transform:translateX(-50%) translateY(var(--hero-travel,0px)); }
+    .gv-hero__portrait img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 0; mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent); }
+    .gv-hero__portrait::after { content:""; position:absolute; inset:0; background:linear-gradient(0deg,#07111f,transparent 18%); pointer-events:none; }
+    .gv-hero__layout { position:relative; width:90%; max-width:1640px; height:100%; min-height:inherit; margin:auto; }
+    .gv-hero__intro { position:absolute; z-index:2; left:0; top:20.5%; max-width:460px; }
+    .gv-hero h1 { margin:0; color:#f5f7fc; font-family:Inter,sans-serif; font-size:clamp(44px,4.5vw,82px); font-weight:650; line-height:1.02; letter-spacing:-.045em; text-transform:uppercase; }
     .gv-hero h1 span { color:#83adff; }
-    .gv-hero__cta { display:inline-flex; align-items:center; justify-content:center; min-height:52px; margin-top:30px; padding:14px 25px; border:1px solid #3878f5; border-radius:999px; background:#2866eb; color:white; font-size:1rem; font-weight:600; transition:background .2s,box-shadow .2s; }
-    .gv-hero__cta:hover { background:#3978fb; box-shadow:0 8px 32px rgba(39,100,232,.3); }
-    .gv-hero__note { position:absolute; z-index:2; right:0; top:clamp(172px,22vh,240px); text-align:right; }
-    .gv-hero__note p { margin:0 0 8px; font-size:1.125rem; font-weight:500; }
-    .gv-hero__note > span { color:#a9b6c9; font-size:1rem; line-height:1.6; }
-    .gv-hero__pill { display:flex; width:max-content; align-items:center; gap:12px; margin:26px 0 0 auto; padding:10px 10px 10px 17px; border:1px solid rgba(152,181,226,.22); border-radius:999px; background:rgba(20,37,61,.72); font-size:.875rem; backdrop-filter:blur(16px); }
-    .gv-hero__pill svg { width:27px; height:27px; padding:5px; border-radius:50%; background:#2866eb; fill:none; stroke:white; stroke-width:1.8; }
-    .gv-hero__signature { position:absolute; z-index:2; left:50%; top:68%; display:grid; place-items:center; width:clamp(230px,23vw,340px); min-height:90px; padding:21px 28px; transform:translate(-50%,-50%); border:1px solid rgba(180,204,245,.2); border-radius:16px; background:rgba(7,17,31,.65); box-shadow:0 18px 45px rgba(0,0,0,.22); backdrop-filter:blur(18px); }
+    .gv-hero__cta { display:inline-flex; align-items:center; gap:20px; min-height:44px; margin-top:30px; padding:12px 19px; border:0; border-radius:999px; background:#2866eb; color:#fff; font-size:14px; font-weight:600; transition:background .2s; }
+    .gv-hero__cta:hover { background:#3978fb; }
+    .gv-hero__signature { position:absolute; z-index:3; left:50%; top:49%; width:clamp(240px,22vw,340px); min-height:74px; padding:17px 24px; display:grid; place-items:center; transform:translate(-50%,-50%); border:1px solid rgba(255,255,255,.16); border-radius:14px; background:linear-gradient(135deg,rgba(18,21,22,.96),rgba(43,46,48,.88)); box-shadow:0 14px 38px rgba(0,0,0,.2); backdrop-filter:blur(22px); }
     .gv-hero__signature img { display:block; width:100%; height:auto; }
-    .gv-hero__coaching { position:absolute; z-index:3; left:0; bottom:34px; display:grid; grid-template-columns:1fr 1fr; gap:5px; width:400px; min-height:218px; padding:5px; border:1px solid rgba(157,187,236,.35); border-radius:14px; background:#26374e; box-shadow:0 20px 50px rgba(0,0,0,.18); }
-    .gv-hero__stat,.gv-hero__checkin { display:flex; flex-direction:column; padding:18px; border-radius:9px; background:#0b1728; }
-    .gv-hero__stat > strong { display:flex; align-items:baseline; gap:8px; font:600 3.8rem/1 var(--font-display); letter-spacing:-.07em; }
-    .gv-hero__stat > strong span { font:400 .9375rem/1.4 var(--font-body,sans-serif); letter-spacing:0; color:#bdcbe0; }
-    .gv-hero__stat p,.gv-hero__checkin p { margin:11px 0; font-size:.875rem; line-height:1.5; color:#aebdd1; }
-    .gv-hero__topics { display:flex; flex-wrap:wrap; gap:5px 9px; margin-bottom:16px; color:#d6e2f4; font-size:.75rem; }
-    .gv-hero__stat > a { margin-top:auto; color:#96bbff; font-size:.8125rem; line-height:1.5; }
-    .gv-hero__checkin { background:linear-gradient(160deg,#15325a,#0a1627); }
-    .gv-hero__card-label { font-size:.75rem; line-height:1.4; color:#c5d4eb; }
-    .gv-hero__week { display:flex; align-items:end; gap:5px; height:39px; margin:12px 0; }
-    .gv-hero__week i { width:15px; height:21px; border-radius:3px; background:#4b86e6; }
-    .gv-hero__week i:nth-child(2n) { height:30px; background:#8cb9ff; }
-    .gv-hero__week i:nth-child(3n) { height:37px; background:#b1d2ff; }
-    .gv-hero__checkin > strong { margin-top:auto; font:500 2.5rem/1 var(--font-display); letter-spacing:-.04em; }
-    .gv-hero__checkin p { margin-bottom:0; }
-    .gv-hero__training { position:absolute; z-index:3; right:0; bottom:34px; width:260px; display:block; }
-    .gv-hero__training-head { display:flex; justify-content:space-between; gap:12px; margin-bottom:13px; color:#b5c5da; font-size:.875rem; }
-    .gv-hero__training-photo { position:relative; height:200px; border-radius:12px; overflow:hidden; border:1px solid rgba(157,187,236,.22); transform:perspective(900px) rotateY(-7deg); transition:transform .35s; }
-    .gv-hero__training:hover .gv-hero__training-photo { transform:perspective(900px) rotateY(0); }
-    .gv-hero__training-photo img { width:100%; height:100%; object-fit:cover; object-position:50% 30%; filter:grayscale(1); }
-    .gv-hero__training-photo::after { content:""; position:absolute; inset:0; background:linear-gradient(transparent 45%,rgba(7,17,31,.9)); }
-    .gv-hero__training-photo > span { position:absolute; z-index:1; left:16px; bottom:16px; font-size:.9375rem; }
-    .gv-hero__bar { position:relative; z-index:4; display:flex; align-items:center; justify-content:space-between; gap:24px; width:90%; margin:auto; min-height:90px; border-bottom:1px solid rgba(151,185,242,.17); color:#9baec8; font-size:.8125rem; }
-    .gv-hero__bar a { display:flex; align-items:center; gap:15px; color:#eaf1fc; }
-    .gv-hero__scroll-mark { width:30px; height:30px; border:1px solid #5c789e; border-radius:50%; position:relative; }
-    .gv-hero__scroll-mark::after { content:""; position:absolute; width:2px; height:10px; left:13px; top:8px; background:#83adff; }
-    .page-home .nav__links { padding:6px 8px; border:1px solid rgba(151,185,242,.2); border-radius:999px; background:rgba(14,29,48,.8); gap:clamp(16px,2.5vw,40px); }
-    .page-home .nav__links a { padding:6px 9px; }
-    @media (min-width:1600px) { .gv-hero__intro { top:23%; } .gv-hero__note { top:24%; } .gv-hero__coaching,.gv-hero__training { bottom:55px; } }
-    @media (max-width:1100px) and (min-width:768px) { .gv-hero__stage { min-height:760px; } .gv-hero__layout { width:92%; } .gv-hero__intro { max-width:350px; } .gv-hero h1 { font-size:3.5rem; } .gv-hero__note { max-width:210px; } .gv-hero__note p { font-size:1rem; } .gv-hero__note > span { font-size:.9375rem; } .gv-hero__coaching { width:350px; } .gv-hero__stat,.gv-hero__checkin { padding:14px; } .gv-hero__training { width:220px; } .gv-hero__portrait { width:65vw; } }
-    @media (max-width:767px) {
-      .gv-hero__stage { height:auto; max-height:none; min-height:0; padding:118px 0 0; }
-      .gv-hero__layout { width:calc(100% - 40px); min-height:0; display:grid; grid-template-columns:1fr; }
-      .gv-hero__intro { position:relative; inset:auto; max-width:none; z-index:3; }
-      .gv-hero__eyebrow { font-size:.75rem; margin-bottom:14px; }
-      .gv-hero h1 { font-size:clamp(2.8rem,12vw,4.3rem); max-width:10ch; }
-      .gv-hero__cta { margin-top:22px; min-height:48px; padding:12px 20px; font-size:.9375rem; }
-      .gv-hero__portrait { top:300px; bottom:auto; height:570px; width:100%; max-width:540px; transform:translateX(-50%); }
-      .gv-hero__portrait img { object-fit:contain; object-position:50% 0; }
-      .gv-hero__portrait::after { background:linear-gradient(0deg,#07111f 0%,rgba(7,17,31,0) 35%); }
-      .gv-hero__note { position:relative; inset:auto; margin-top:26px; max-width:165px; justify-self:end; text-align:right; }
-      .gv-hero__note p { font-size:.875rem; }
-      .gv-hero__note > span { display:none; }
-      .gv-hero__pill { display:none; }
-      .gv-hero__pill svg { width:22px; height:22px; }
-      .gv-hero__signature { position:relative; left:auto; top:auto; width:235px; min-height:70px; padding:16px 22px; justify-self:center; transform:none; margin:188px 0 105px; border-radius:12px; }
-      .gv-hero__coaching { position:relative; inset:auto; width:100%; min-height:210px; }
-      .gv-hero__stat,.gv-hero__checkin { padding:16px; }
-      .gv-hero__stat > strong { font-size:3.3rem; }
-      .gv-hero__stat > strong span { font-size:.875rem; }
-      .gv-hero__training { position:relative; inset:auto; width:100%; margin-top:24px; }
-      .gv-hero__training-photo { height:185px; transform:none; }
-      .gv-hero__training-photo img { object-position:50% 35%; }
-      .gv-hero__bar { width:calc(100% - 40px); min-height:90px; gap:16px; font-size:.75rem; }
-      .gv-hero__bar > span:last-child { display:none; }
-      .gv-hero__scroll-mark { width:26px; height:26px; }
-      .gv-hero__scroll-mark::after { left:11px; top:6px; }
+    .gv-hero__comparison { position:absolute; z-index:3; right:0; bottom:28px; width:clamp(250px,24vw,340px); color:#d2dbea; }
+    .gv-hero__comparison-head { display:grid; grid-template-columns:1fr 1fr auto; align-items:center; gap:12px; margin-bottom:14px; font-size:14px; }
+    .gv-hero__comparison-head small { color:#9cadc5; font-size:11px; }
+    .gv-hero__comparison-photos { display:grid; grid-template-columns:1fr 1fr; height:205px; overflow:hidden; border:1px solid rgba(165,190,225,.22); border-radius:12px; background:#0c1726; }
+    .gv-hero__comparison-photos img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 25%; }
+    .gv-hero__comparison-photos img:first-child { filter:grayscale(1); border-right:1px solid rgba(255,255,255,.5); }
+    .gv-hero__bar { position:relative; display:flex; align-items:center; justify-content:space-between; gap:24px; width:90%; max-width:1640px; min-height:86px; margin:auto; border-bottom:1px solid rgba(151,185,242,.17); color:#9baec8; font-size:13px; }
+    .gv-hero__bar a { display:flex; align-items:center; gap:16px; color:#eaf1fc; }
+    .gv-hero__scroll-mark { position:relative; width:28px; height:28px; border:1px solid #5c789e; border-radius:50%; }
+    .gv-hero__scroll-mark::after { content:""; position:absolute; left:12px; top:7px; width:2px; height:10px; background:#83adff; }
+    .page-home .nav { top:20px; left:5%; right:auto; width:max-content; max-width:90%; height:auto; padding:0; border:0 !important; background:transparent !important; box-shadow:none !important; backdrop-filter:none !important; }
+    .page-home .nav__inner { width:auto; max-width:none; height:auto; min-height:0; margin:0; padding:0; gap:0; }
+    .page-home .nav__logo,.page-home .nav__actions { display:none !important; }
+    .page-home .nav__links { display:flex !important; align-items:center; gap:0; height:48px; padding:4px; border:0; border-radius:999px; background:#fff; box-shadow:0 3px 20px rgba(0,0,0,.06); }
+    .page-home .nav__links a { display:flex; align-items:center; justify-content:center; min-height:36px; padding:8px 16px; border-radius:999px; color:#151719 !important; font:500 14px/1.2 Inter,sans-serif; letter-spacing:-.02em; white-space:nowrap; }
+    .page-home .nav__links a::after { display:none; }
+    .page-home .nav__links a[aria-current="page"],.page-home .nav__links a:hover { color:#fff !important; background:#151719; }
+    @media (max-width:1100px) and (min-width:768px) {
+      .gv-hero__portrait { left:55%; width:59vw; }
+      .gv-hero__intro { max-width:330px; }
+      .gv-hero h1 { font-size:44px; }
+      .gv-hero__comparison { width:240px; }
+      .gv-hero__comparison-photos { height:180px; }
     }
-    @media (max-width:359px) { .gv-hero__layout { width:calc(100% - 30px); } .gv-hero__coaching { gap:3px; padding:3px; } .gv-hero__stat,.gv-hero__checkin { padding:12px; } }
+    @media (max-width:767px) {
+      .page-home .nav { top:16px; left:20px; max-width:calc(100% - 40px); }
+      .page-home .nav__links { height:44px; width:100%; }
+      .page-home .nav__links a { min-height:36px; padding:8px 9px; font-size:11px; }
+      .gv-hero__stage { height:auto; min-height:0; max-height:none; padding-top:112px; }
+      .gv-hero__layout { display:flex; flex-direction:column; width:calc(100% - 40px); height:auto; min-height:0; }
+      .gv-hero__intro { position:relative; inset:auto; max-width:none; }
+      .gv-hero h1 { max-width:10ch; font-size:clamp(42px,12vw,64px); }
+      .gv-hero__cta { margin-top:24px; }
+      .gv-hero__portrait { top:250px; bottom:auto; width:100%; max-width:520px; height:610px; transform:translateX(-50%); }
+      .gv-hero__portrait img { object-fit:contain; object-position:50% 0; }
+      .gv-hero__signature { position:relative; inset:auto; align-self:center; width:235px; min-height:67px; margin:190px 0 208px; padding:16px 22px; transform:none; border-radius:12px; }
+      .gv-hero__comparison { position:relative; inset:auto; width:100%; max-width:400px; align-self:center; margin-bottom:25px; }
+      .gv-hero__comparison-photos { height:210px; }
+      .gv-hero__bar { width:calc(100% - 40px); font-size:11px; }
+      .gv-hero__bar > span:last-child { display:none; }
+    }
+    @media (max-width:359px) { .page-home .nav__links a { padding-inline:7px; font-size:10px; } }
     @media (prefers-reduced-motion:no-preference) {
-      .gv-hero__intro,.gv-hero__note,.gv-hero__coaching,.gv-hero__training { animation:gv-hero-appear .8s both; }
-      .gv-hero__note { animation-delay:.12s; } .gv-hero__coaching { animation-delay:.2s; } .gv-hero__training { animation-delay:.3s; }
-      @keyframes gv-hero-appear { from { opacity:0; translate:0 18px; } to { opacity:1; translate:0 0; } }
+      .gv-hero__intro,.gv-hero__comparison { animation:gv-hero-appear .7s both; }
+      .gv-hero__comparison { animation-delay:.15s; }
+      @keyframes gv-hero-appear { from { opacity:0; translate:0 14px; } to { opacity:1; translate:0 0; } }
     }
     @media (prefers-reduced-motion:reduce) { .gv-hero__portrait { --hero-travel:0px !important; } .gv-hero * { animation:none !important; transition:none !important; } }
   </style>
@@ -351,8 +327,9 @@
         <span class="logo-mark" aria-hidden="true"><img class="logo-mark__img logo-mark__img--light" src="/assets/brand/gv-logo-white.svg?v=gv-monogram" alt="" width="1855" height="485" decoding="async"><img class="logo-mark__img logo-mark__img--dark" src="/assets/brand/gv-logo-navy.svg?v=gv-monogram" alt="" width="1855" height="485" decoding="async"></span>
       </a>
       <nav class="nav__links" aria-label="Hauptnavigation">
+        <a href="#start" data-nav="#start" aria-current="page">Start</a>
         <a href="#coaching" data-nav="#coaching">Coaching</a>
-        <a href="#ergebnisse" data-nav="#ergebnisse">Zielbilder</a>
+        <a href="#ergebnisse" data-nav="#ergebnisse">Vorher/Nachher</a>
         <a href="#ueber" data-nav="#ueber">Über Gabriel</a>
         <a href="#faq" data-nav="#faq">FAQ</a>
       </nav>
@@ -404,41 +381,23 @@
 <!-- ============ 01 HERO ============ -->
 <section class="gv-hero" data-theme="dark" data-hero id="start" aria-labelledby="gv-hero-title">
   <div class="gv-hero__stage">
-    <div class="gv-hero__glow" aria-hidden="true"></div>
     <figure class="gv-hero__portrait">
-      <img src="/assets/img/gv-apex-hero.webp" alt="Gabriel Vogt, dein persönlicher Fitness-Coach" width="1200" height="1800" fetchpriority="high" decoding="async">
+      <img src="/assets/img/gv-hero-back-r4.webp" alt="Gabriel Vogt in einer Schulterpose, dein persönlicher Fitness-Coach" width="1374" height="2048" fetchpriority="high" decoding="async">
     </figure>
     <div class="gv-hero__layout">
       <div class="gv-hero__intro">
-        <p class="gv-hero__eyebrow">Persönliches Online-Coaching</p>
         <h1 id="gv-hero-title">Stärker als<br><span>gestern.</span></h1>
-        <a class="gv-hero__cta" href="#performance-check">Fitness-Check starten</a>
-      </div>
-      <div class="gv-hero__note">
-        <p>Dein Ziel. Dein Plan.</p>
-        <span>Training &amp; Ernährung,<br>die in deinen Alltag passen.</span>
-        <a href="#coaching" class="gv-hero__pill">Persönlich begleitet <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10 3 3 7-7"/></svg></a>
+        <a class="gv-hero__cta" href="#performance-check">Fitness-Check starten <span aria-hidden="true">→</span></a>
       </div>
       <a class="gv-hero__signature" href="#ueber" aria-label="Gabriel und GV Coaching kennenlernen">
         <img src="/assets/brand/gv-logo-white.svg?v=gv-monogram" alt="GV Coaching" width="1855" height="485">
       </a>
-      <div class="gv-hero__coaching" aria-label="Deine Begleitung im Coaching">
-        <div class="gv-hero__stat">
-          <strong>6<span>Monate</span></strong>
-          <p>Gemeinsam dranbleiben.</p>
-          <div class="gv-hero__topics"><span>Training</span><span>Ernährung</span><span>Fortschritt</span></div>
-          <a href="#methode">Dein Coaching entdecken</a>
+      <a class="gv-hero__comparison" href="#ergebnisse" aria-label="Vorher und Nachher: illustrative Zielbilder ansehen">
+        <div class="gv-hero__comparison-head"><span>Vorher</span><span>Nachher</span><small>Beispiel</small></div>
+        <div class="gv-hero__comparison-photos">
+          <img src="/assets/img/gv-hero-before-r4.webp" alt="Illustrativer Ausgangspunkt eines jungen erwachsenen Sportlers" width="320" height="478" loading="eager" fetchpriority="low" decoding="async">
+          <img src="/assets/img/gv-hero-after-r4.webp" alt="Illustratives Zielbild desselben Sportlers beim Krafttraining" width="320" height="478" loading="eager" fetchpriority="low" decoding="async">
         </div>
-        <div class="gv-hero__checkin">
-          <span class="gv-hero__card-label">Dein Coach an deiner Seite</span>
-          <div class="gv-hero__week" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <strong>1:1</strong>
-          <p>Wöchentliche Check-ins.<br>Persönliches Feedback.</p>
-        </div>
-      </div>
-      <a class="gv-hero__training" href="#coaching">
-        <div class="gv-hero__training-head"><span>Dein Training</span><span>Dein Tempo</span></div>
-        <div class="gv-hero__training-photo"><img src="/assets/img/gv-202612-client-row.webp" alt="Ein Sportler setzt seinen individuellen Trainingsplan im Fitnessstudio um" width="800" height="1067" loading="eager" fetchpriority="low" decoding="async"><span>Für dein Ziel geplant.</span></div>
       </a>
     </div>
   </div>
@@ -455,22 +414,22 @@
   <div class="coach-story__journey">
     <div class="coach-story__scene">
         <!-- Row -1 (top): col -2 to +2 -->
-        <figure class="coach-story__tile" data-coach-tile data-col="-2" data-row="-1" style="--col:-2;--row:-1;--focus:50% 45%" aria-hidden="true"><img src="/assets/img/gv-202612-detail-strength.webp" style="filter:grayscale(1)" alt="" loading="eager" fetchpriority="low" decoding="async"></figure>
-        <figure class="coach-story__tile" data-coach-tile data-col="-1" data-row="-1" style="--col:-1;--row:-1;--focus:42% 35%" aria-hidden="true"><img src="/assets/img/gv-202612-gabriel-planning.webp" alt="" loading="eager" fetchpriority="low" decoding="async"></figure>
-        <figure class="coach-story__tile" data-coach-tile data-col="0" data-row="-1" style="--col:0;--row:-1;--focus:50% 30%" aria-hidden="true"><img src="/assets/img/gv-202612-client-curl.webp" alt="" loading="eager" fetchpriority="low" decoding="async"></figure>
-        <figure class="coach-story__tile" data-coach-tile data-col="1" data-row="-1" style="--col:1;--row:-1;--focus:50% 25%" aria-hidden="true"><img src="/assets/img/gv-202612-client-row.webp" style="filter:grayscale(1)" alt="" loading="eager" fetchpriority="low" decoding="async"></figure>
-        <figure class="coach-story__tile" data-coach-tile data-col="2" data-row="-1" style="--col:2;--row:-1;--focus:50% 50%" aria-hidden="true"><img src="/assets/img/gv-202612-detail-routine.webp" alt="" loading="eager" fetchpriority="low" decoding="async"></figure>
+        <figure class="coach-story__tile" data-coach-tile data-col="-2" data-row="-1" style="--col:-2;--row:-1;--focus:50% 45%" aria-hidden="true"><img src="/assets/img/gv-202612-detail-strength.webp" alt="" loading="eager" fetchpriority="low" decoding="async"></figure>
+        <figure class="coach-story__tile" data-coach-tile data-col="-1" data-row="-1" style="--col:-1;--row:-1;--focus:42% 35%" aria-hidden="true"><img style="filter:grayscale(1)" src="/assets/img/gv-202612-gabriel-planning.webp" alt="" loading="eager" fetchpriority="low" decoding="async"></figure>
+        <figure class="coach-story__tile" data-coach-tile data-col="0" data-row="-1" style="--col:0;--row:-1;--focus:50% 30%" aria-hidden="true"><img src="/assets/img/gv-r3-young-curl.webp" alt="" loading="eager" fetchpriority="low" decoding="async"></figure>
+        <figure class="coach-story__tile" data-coach-tile data-col="1" data-row="-1" style="--col:1;--row:-1;--focus:50% 25%" aria-hidden="true"><img src="/assets/img/gv-r3-young-row.webp" alt="" loading="eager" fetchpriority="low" decoding="async"></figure>
+        <figure class="coach-story__tile" data-coach-tile data-col="2" data-row="-1" style="--col:2;--row:-1;--focus:50% 50%" aria-hidden="true"><img style="filter:grayscale(1)" src="/assets/img/gv-202612-detail-routine.webp" alt="" loading="eager" fetchpriority="low" decoding="async"></figure>
         <!-- Row 0 (middle): flanking the main portrait -->
-        <figure class="coach-story__tile" data-coach-tile data-col="-2" data-row="0" style="--col:-2;--row:0;--focus:58% 25%" aria-hidden="true"><img src="/assets/img/gv-202612-client-ropes.webp" style="filter:grayscale(1)" alt="" loading="eager" fetchpriority="low" decoding="async"></figure>
+        <figure class="coach-story__tile" data-coach-tile data-col="-2" data-row="0" style="--col:-2;--row:0;--focus:58% 25%" aria-hidden="true"><img style="filter:grayscale(1)" src="/assets/img/gv-r3-young-ropes.webp" alt="" loading="eager" fetchpriority="low" decoding="async"></figure>
         <figure class="coach-story__tile" data-coach-tile data-col="-1" data-row="0" style="--col:-1;--row:0;--focus:75% 28%" aria-hidden="true"><img src="/assets/img/gv-202612-gabriel-consultation.webp" alt="" loading="eager" fetchpriority="low" decoding="async"></figure>
         <figure class="coach-story__tile coach-story__tile--main" data-coach-main style="--focus:50% 30%"><img src="/assets/img/gv-202612-gabriel-portrait.webp" alt="Gabriel Vogt, dein Coach bei GV Coaching" loading="eager" fetchpriority="low" decoding="async"><figcaption class="coach-story__name" aria-label="Gabriel Vogt, dein Coach"><div class="coach-story__lines" aria-hidden="true"><b data-coach-line>Dein<br>Ziel.</b><b data-coach-line>Meine<br>Begleitung.</b><b data-coach-line>Gabriel<br>Vogt.</b></div></figcaption></figure>
-        <figure class="coach-story__tile" data-coach-tile data-col="1" data-row="0" style="--col:1;--row:0;--focus:68% 38%" aria-hidden="true"><img src="/assets/img/gv-202612-gabriel-technique.webp" alt="" loading="eager" fetchpriority="low" decoding="async"></figure>
+        <figure class="coach-story__tile" data-coach-tile data-col="1" data-row="0" style="--col:1;--row:0;--focus:68% 38%" aria-hidden="true"><img style="filter:grayscale(1)" src="/assets/img/gv-202612-gabriel-technique.webp" alt="" loading="eager" fetchpriority="low" decoding="async"></figure>
         <figure class="coach-story__tile" data-coach-tile data-col="2" data-row="0" style="--col:2;--row:0;--focus:55% 30%" aria-hidden="true"><img src="/assets/img/gv-r2-client-mobility.webp" alt="" loading="eager" fetchpriority="low" decoding="async"></figure>
         <!-- Row 1 (bottom) -->
-        <figure class="coach-story__tile" data-coach-tile data-col="-2" data-row="1" style="--col:-2;--row:1;--focus:50% 40%" aria-hidden="true"><img src="/assets/img/gv-202612-detail-measurements.webp" style="filter:grayscale(1)" alt="" loading="eager" fetchpriority="low" decoding="async"></figure>
+        <figure class="coach-story__tile" data-coach-tile data-col="-2" data-row="1" style="--col:-2;--row:1;--focus:50% 40%" aria-hidden="true"><img src="/assets/img/gv-202612-detail-measurements.webp" alt="" loading="eager" fetchpriority="low" decoding="async"></figure>
         <figure class="coach-story__tile" data-coach-tile data-col="-1" data-row="1" style="--col:-1;--row:1;--focus:50% 30%" aria-hidden="true"><img src="/assets/img/gv-202612-detail-photos.webp" alt="" loading="eager" fetchpriority="low" decoding="async"></figure>
-        <figure class="coach-story__tile" data-coach-tile data-col="0" data-row="1" style="--col:0;--row:1;--focus:50% 25%" aria-hidden="true"><img src="/assets/img/gv-r2-client-routine.webp" alt="" loading="eager" fetchpriority="low" decoding="async"></figure>
-        <figure class="coach-story__tile" data-coach-tile data-col="1" data-row="1" style="--col:1;--row:1;--focus:74% 28%" aria-hidden="true"><img src="/assets/img/gv-202612-gabriel-review.webp" style="filter:grayscale(1)" alt="" loading="eager" fetchpriority="low" decoding="async"></figure>
+        <figure class="coach-story__tile" data-coach-tile data-col="0" data-row="1" style="--col:0;--row:1;--focus:50% 25%" aria-hidden="true"><img style="filter:grayscale(1)" src="/assets/img/gv-r2-client-routine.webp" alt="" loading="eager" fetchpriority="low" decoding="async"></figure>
+        <figure class="coach-story__tile" data-coach-tile data-col="1" data-row="1" style="--col:1;--row:1;--focus:74% 28%" aria-hidden="true"><img src="/assets/img/gv-202612-gabriel-review.webp" alt="" loading="eager" fetchpriority="low" decoding="async"></figure>
         <figure class="coach-story__tile" data-coach-tile data-col="2" data-row="1" style="--col:2;--row:1;--focus:50% 40%" aria-hidden="true"><img src="/assets/img/gv-202612-detail-everyday.webp" alt="" loading="eager" fetchpriority="low" decoding="async"></figure>
     </div>
   </div>
@@ -566,7 +525,7 @@
           muted
           playsinline
           loop
-          aria-label="GV Coaching Training" data-alltag-video-desktop="/assets/video/gv-alltag-desktop-v3.mp4" data-alltag-video-mobile="/assets/video/gv-alltag-mobile-v3.mp4" poster="/assets/video/gv-alltag-poster-v3.jpg" preload="metadata"></video>
+          aria-label="GV Coaching Training" data-alltag-video-desktop="/assets/video/gv-gabriel-workout-r4.mp4" data-alltag-video-mobile="/assets/video/gv-gabriel-workout-r4.mp4" poster="/assets/video/gv-gabriel-workout-poster-r4.jpg" preload="metadata"></video>
         <div class="alltag__half alltag__half--left" aria-hidden="true"><canvas></canvas></div>
         <div class="alltag__half alltag__half--right" aria-hidden="true"><canvas></canvas></div>
       </div>
@@ -736,7 +695,7 @@
         </div>
       </article>
       <article class="g5__stage" data-g5-stage>
-        <div class="g5__stage-media frame frame--grade" style="min-height:350px"><img src="/assets/img/gv-202612-client-row.webp" alt="Ein Kunde setzt sein Krafttraining selbstständig um" width="1600" height="1073" loading="eager" fetchpriority="low" decoding="async" style="object-position:50% 35%"></div>
+        <div class="g5__stage-media frame frame--grade" style="min-height:350px"><img src="/assets/img/gv-r3-young-row.webp" alt="Ein Kunde setzt sein Krafttraining selbstständig um" width="1600" height="1073" loading="eager" fetchpriority="low" decoding="async" style="object-position:50% 35%"></div>
         <div class="g5__stage-body">
           <span class="g5__big">05</span>
           <p class="g5__name">Festigen<span class="g5__name-de">Deine Selbstständigkeit</span></p>
@@ -760,8 +719,8 @@
 
 <section class="er-loop section" data-theme="dark" id="ergebnisse-start" aria-labelledby="ergebnisse-transformationen" data-er-loop>
   <div class="container er-loop__head">
-    <h2 class="display-l" id="ergebnisse-transformationen">Beispielhafte Zielbilder</h2>
-    <p class="small muted">KI-generierte Zielbilder. Keine dokumentierten Kundenergebnisse.</p>
+    <h2 class="display-l" id="ergebnisse-transformationen">Vorher &amp; Nachher</h2>
+    <p class="small muted">Illustrative Zielbilder. Keine dokumentierten Kundenergebnisse.</p>
   </div>
   <div class="er-loop__labels">
     <span>Ausgangspunkt</span>
@@ -769,25 +728,25 @@
   </div>
   <div class="er-loop__viewport" aria-hidden="true">
     <div class="er-loop__track">
-      <div class="er-loop__card">
-        <img class="er-loop__before" src="/assets/img/transformation-example-1-before.webp" alt="" width="800" height="1067" decoding="async" loading="eager" fetchpriority="low">
-        <img class="er-loop__after" src="/assets/img/transformation-example-1-after.webp" alt="" width="800" height="1067" decoding="async" loading="eager" fetchpriority="low">
+      <div class="er-loop__card" data-progress-person="woman">
+        <img class="er-loop__before" src="/assets/img/gv-r3-progress-1-before.webp" alt="" width="314" height="472" decoding="async" loading="eager" fetchpriority="low">
+        <img class="er-loop__after" src="/assets/img/gv-r3-progress-1-after.webp" alt="" width="314" height="472" decoding="async" loading="eager" fetchpriority="low">
       </div>
-      <div class="er-loop__card">
-        <img class="er-loop__before" src="/assets/img/transformation-example-2-before.webp" alt="" width="800" height="1067" decoding="async" loading="eager" fetchpriority="low">
-        <img class="er-loop__after" src="/assets/img/transformation-example-2-after.webp" alt="" width="800" height="1067" decoding="async" loading="eager" fetchpriority="low">
+      <div class="er-loop__card" data-progress-person="man">
+        <img class="er-loop__before" src="/assets/img/gv-r3-progress-2-before.webp" alt="" width="314" height="472" decoding="async" loading="eager" fetchpriority="low">
+        <img class="er-loop__after" src="/assets/img/gv-r3-progress-2-after.webp" alt="" width="314" height="472" decoding="async" loading="eager" fetchpriority="low">
       </div>
-      <div class="er-loop__card">
-        <img class="er-loop__before" src="/assets/img/transformation-example-3-before.webp" alt="" width="800" height="1067" decoding="async" loading="eager" fetchpriority="low">
-        <img class="er-loop__after" src="/assets/img/transformation-example-3-after.webp" alt="" width="800" height="1067" decoding="async" loading="eager" fetchpriority="low">
+      <div class="er-loop__card" data-progress-person="man">
+        <img class="er-loop__before" src="/assets/img/gv-r3-progress-3-before.webp" alt="" width="314" height="472" decoding="async" loading="eager" fetchpriority="low">
+        <img class="er-loop__after" src="/assets/img/gv-r3-progress-3-after.webp" alt="" width="314" height="472" decoding="async" loading="eager" fetchpriority="low">
       </div>
-      <div class="er-loop__card">
-        <img class="er-loop__before" src="/assets/img/gv-r2-transform-4-before.webp" alt="" width="800" height="1067" decoding="async" loading="eager" fetchpriority="low">
-        <img class="er-loop__after" src="/assets/img/gv-r2-transform-4-after.webp" alt="" width="800" height="1067" decoding="async" loading="eager" fetchpriority="low">
+      <div class="er-loop__card" data-progress-person="woman">
+        <img class="er-loop__before" src="/assets/img/gv-r3-progress-4-before.webp" alt="" width="314" height="472" decoding="async" loading="eager" fetchpriority="low">
+        <img class="er-loop__after" src="/assets/img/gv-r3-progress-4-after.webp" alt="" width="314" height="472" decoding="async" loading="eager" fetchpriority="low">
       </div>
-      <div class="er-loop__card">
-        <img class="er-loop__before" src="/assets/img/gv-r2-transform-5-before.webp" alt="" width="800" height="1067" decoding="async" loading="eager" fetchpriority="low">
-        <img class="er-loop__after" src="/assets/img/gv-r2-transform-5-after.webp" alt="" width="800" height="1067" decoding="async" loading="eager" fetchpriority="low">
+      <div class="er-loop__card" data-progress-person="man">
+        <img class="er-loop__before" src="/assets/img/gv-r3-progress-5-before.webp" alt="" width="314" height="472" decoding="async" loading="eager" fetchpriority="low">
+        <img class="er-loop__after" src="/assets/img/gv-r3-progress-5-after.webp" alt="" width="314" height="472" decoding="async" loading="eager" fetchpriority="low">
       </div>
     </div>
   </div>
@@ -1328,7 +1287,7 @@
         </nav>
         <div class="gv-glow__column gv-glow__contact">
           <h2>Kontakt</h2>
-          <a class="gv-glow__link gv-glow__email" href="mailto:support@gvcoaching.net" data-href-email><span data-email-text>support@gvcoaching.net</span></a>
+          <a class="gv-glow__link gv-glow__email" href="mailto:gabriel.vogtcoaching@freenet.de" data-href-email><span data-email-text>gabriel.vogtcoaching@freenet.de</span></a>
           <address>GV Coaching · Gabriel Vogt<br>Lukasstraße 17<br>75172 Pforzheim, Deutschland</address>
           <a class="gv-glow__link" href="#kontakt"><span>Nachricht schreiben ↗</span></a>
         </div>
