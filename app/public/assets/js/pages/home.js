@@ -463,8 +463,8 @@
       };
       setActive(0);
       gsap.matchMedia().add({
-        horizontal: "(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)",
-        vertical: "(width < 1024px), (height < 700px), (prefers-reduced-motion: reduce)",
+        horizontal: "(min-width: 1024px) and (min-height: 500px) and (prefers-reduced-motion: no-preference)",
+        vertical: "(width < 1024px), (height < 500px), (prefers-reduced-motion: reduce)",
       }, ({ conditions }) => {
         if (!conditions.horizontal) {
           stages.forEach((stage, i) => ST.create({
