@@ -976,14 +976,13 @@
     const shortScreen = matchMedia('(max-height: 499px)');
     const clamp = value => Math.max(0, Math.min(1, value));
     const smooth = value => value * value * (3 - 2 * value);
-    // Start the video only once the first L of the double-L is the leading letter.
-    // Read the real letters so the cue remains aligned with the visible wording.
-    const firstL = letters.findIndex((letter, index) =>
-      letter.textContent?.trim().toUpperCase() === 'L' &&
-      letters[index + 1]?.textContent?.trim().toUpperCase() === 'L');
-    const leadingIndex = firstL >= 0 ? firstL : Math.max(0, letters.length - 4);
-    const videoStart = .30;
-    const letterDuration = .10;
+    // Keep the complete headline readable before its staggered exit.
+    // The timing follows scroll progress, so changing the copy cannot break the reveal.
+    const textStart = .12;
+    const textSpread = .22;
+    const letterDuration = .16;
+    const videoStart = .18;
+    const videoEnd = .70;
     const supported = contexts.length === 2 && contexts.every(Boolean) && CSS.supports('position', 'sticky');
     let enabled = false;
     let frameReady = false;
@@ -1000,6 +999,8 @@
     let completion = null;
     let paintedWidth = 0;
     let paintedHeight = 0;
+    const posterFrame = new Image();
+    posterFrame.decoding = 'async';
 
     video.removeAttribute('autoplay');
     video.muted = true;
@@ -1035,17 +1036,23 @@
       }
     }
 
-    // Both halves copy one decoded frame, so they join without a time mismatch.
+    // Both halves copy one frame, so they join without a time mismatch.
+    // The matching poster also keeps the reveal available while the MP4 loads.
     // This also matches the existing overscan that crops the clip's black borders.
     function paintFrame(force = false) {
-      if (!supported || video.readyState < 2 || !video.videoWidth) return false;
+      if (!supported) return false;
+      const decoded = video.readyState >= 2 && video.videoWidth > 0;
+      const source = decoded ? video : posterFrame;
+      const sourceWidth = decoded ? video.videoWidth : posterFrame.naturalWidth;
+      const sourceHeight = decoded ? video.videoHeight : posterFrame.naturalHeight;
+      if (!sourceWidth || !sourceHeight || (!decoded && !posterFrame.complete)) return false;
       const width = scene.clientWidth;
       const height = scene.clientHeight;
       if (!width || !height) return false;
       if (!force && frameReady && width === paintedWidth && height === paintedHeight) return true;
       const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
       const overscan = Number.parseFloat(getComputedStyle(scene).getPropertyValue('--alltag-video-scale')) || 1.14;
-      const scale = Math.max(width / video.videoWidth, height / video.videoHeight) * overscan;
+      const scale = Math.max(width / sourceWidth, height / sourceHeight) * overscan;
       try {
         canvases.forEach((canvas, index) => {
           const bitmapWidth = Math.round(width * pixelRatio);
@@ -1058,9 +1065,9 @@
           ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
           ctx.fillStyle = '#07111f';
           ctx.fillRect(0, 0, width, height);
-          ctx.drawImage(video, (width - video.videoWidth * scale) / 2,
-            (height - video.videoHeight * scale) / 2,
-            video.videoWidth * scale, video.videoHeight * scale);
+          ctx.drawImage(source, (width - sourceWidth * scale) / 2,
+            (height - sourceHeight * scale) / 2,
+            sourceWidth * scale, sourceHeight * scale);
         });
         paintedWidth = width;
         paintedHeight = height;
@@ -1089,7 +1096,7 @@
       if (enabled) {
         const distance = Math.max(1, stage.offsetHeight - scene.offsetHeight);
         const progress = frameReady ? clamp(-stage.getBoundingClientRect().top / distance) : 0;
-        const mergeProgress = clamp((progress - videoStart) / .42);
+        const mergeProgress = clamp((progress - videoStart) / (videoEnd - videoStart));
         if (completion && progress < completion.at - .012) completion = null;
         let merge = smooth(mergeProgress);
         let finishing = false;
@@ -1100,7 +1107,7 @@
         }
         // A nearly completed join must not leave a frozen image when scrolling stops.
         clearTimeout(settleTimer);
-        if (!completion && progress >= .64 && progress < .72) {
+        if (!completion && progress >= videoEnd - .06 && progress < videoEnd) {
           settleTimer = setTimeout(() => {
             completion = { at: progress, from: merge, started: performance.now() };
             requestRender();
@@ -1121,12 +1128,7 @@
         panels[0].style.transform = `translate3d(0, ${offset.toFixed(3)}px, 0)`;
         panels[1].style.transform = `translate3d(0, ${(-offset).toFixed(3)}px, 0)`;
         letters.forEach((letter, index) => {
-          const tail = index >= leadingIndex;
-          const localIndex = tail ? index - leadingIndex : index;
-          const count = tail ? letters.length - leadingIndex : leadingIndex;
-          const first = tail ? videoStart : .04;
-          const last = tail ? videoStart + .15 : videoStart - letterDuration;
-          const start = first + localIndex / Math.max(1, count - 1) * (last - first);
+          const start = textStart + index / Math.max(1, letters.length - 1) * textSpread;
           const exit = smooth(clamp((progress - start) / letterDuration));
           letter.style.transform = `translate3d(0, ${(115 * exit).toFixed(2)}%, 0)`;
           letter.style.opacity = String(1 - exit);
@@ -1167,8 +1169,14 @@
     }
 
     video.controls = false;
+    posterFrame.addEventListener('load', () => {
+      if (!frameReady) frameReady = paintFrame(true);
+      stage.classList.toggle('is-frame-ready', frameReady);
+      requestRender();
+    });
+    if (video.poster) posterFrame.src = video.poster;
     video.addEventListener('loadeddata', () => {
-      frameReady = paintFrame();
+      frameReady = paintFrame(true);
       stage.classList.toggle('is-frame-ready', frameReady);
       requestRender();
     });
